@@ -123,7 +123,7 @@ main{padding:16px 0 24px}
 <script type="application/json" data-package="HOUSE-BSMT">{"format":"survey-package/1","package_id":"HOUSE-BSMT","version":"7","created":"2026-11-20","description":"Trial survey of the house as 'ship 0', starting in the basement. Model values are read from the 1954 building file (dwg. 804/216, May 1953, scale 1:100). The survey shows what matches and what has changed.","object":{"id":"HOUSE","name":"The house (ship 0)","kind":"building","model_file":"house_model.json"},"reference":{"origin":{"id":"CRP","name":"Northernmost corner of the basement","description":"Inside corner at floor level in the pantry, between the north-east and north-west walls. Confirmed by the owner 2026-11-19 (photo with green marking). Mark it permanently, e.g. tape with a cross."},"axes":{"x":"along the north-east wall towards the south-east (towards the road) – the wall on your left when you stand in the CRP with your back to the corner","y":"along the north-west wall towards the south-west – the wall on your right","z":"up from the basement floor at the CRP"},"note":"Same orientation as the ships' system: x 'forward', y to the right, z up. The house is 8.40 m along y and 9.84 m along x outside; the basement outer walls are 31 cm concrete (1954)."},"locator_fields":[{"key":"level","label":"Level","options":["Basement","Ground floor","First floor","Attic","Outside"]},{"key":"room","label":"Room"},{"key":"surface","label":"Wall/surface"}],"group_by":"level","statuses":["confirmed","extracted","assumed"],"default_status":"confirmed","items":[{"id":"H-000","title":"Mark the CRP and the axes","why":"All other measurements are taken from this point. Photograph the corner with the mark, and one photo along each axis. If there are shelves in the pantry, mark the corner as close to the floor as possible.","locator":{"level":"Basement","room":"Pantry"},"photos_wanted":3,"measurements":[]},{"id":"H-001","title":"The pantry (CRP room)","why":"The room where the origin is. x and y were check-measured by the owner 2026-11-19 and match the drawing within ±2 cm. Missing: the diagonal and a photo of the corner.","locator":{"level":"Basement","room":"Pantry"},"measurements":[{"key":"lx","label":"Along x (north-east wall)","unit":"m","from":"CRP","to":"partition wall to corridor","model_value":2.49,"model_status":"confirmed","model_source":"Basement plan 1954; check-measured 2026-11-19 (±2 cm)","height_m":0.1},{"key":"ly","label":"Along y (north-west wall)","unit":"m","from":"CRP","to":"partition wall to laundry","model_value":3.46,"model_status":"confirmed","model_source":"Basement plan 1954; check-measured 2026-11-19 (±2 cm)","height_m":0.1},{"key":"diag","label":"Diagonal from CRP","unit":"m","model_value":4.263,"model_status":"assumed","model_source":"Calculated from 2.49 and 3.46","height_m":0.1}],"state":"partial"},{"id":"H-002","title":"Laundry and drying room","why":"The largest room in the basement (west of the pantry).","locator":{"level":"Basement","room":"Laundry and drying room"},"photos_wanted":1,"measurements":[{"key":"lx","label":"Length in x direction","unit":"m","model_value":5.53,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"ly","label":"Length in y direction","unit":"m","model_value":4.2,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"diag","label":"Diagonal","unit":"m","model_value":6.944,"model_status":"assumed","model_source":"Calculated","height_m":0.1}]},{"id":"H-003","title":"Boiler room","why":"The room in the south/west corner towards the road.","locator":{"level":"Basement","room":"Boiler room"},"photos_wanted":1,"measurements":[{"key":"lx","label":"Length in x direction","unit":"m","model_value":3.57,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"ly","label":"Length in y direction","unit":"m","model_value":4.66,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"diag","label":"Diagonal","unit":"m","model_value":5.87,"model_status":"assumed","model_source":"Calculated","height_m":0.1}]},{"id":"H-004","title":"Spare room","why":"The room in the east corner towards the road.","locator":{"level":"Basement","room":"Spare room"},"photos_wanted":1,"measurements":[{"key":"lx","label":"Length in x direction","unit":"m","model_value":3.57,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"ly","label":"Length in y direction","unit":"m","model_value":3.0,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"diag","label":"Diagonal","unit":"m","model_value":4.663,"model_status":"assumed","model_source":"Calculated","height_m":0.1}]},{"id":"H-005","title":"Ceiling height","why":"Corresponds to deck height on the ship. Measure at the CRP and in the middle of the laundry; measure to the ceiling, not to beams or pipes.","locator":{"level":"Basement"},"measurements":[{"key":"h_crp","label":"Floor to ceiling at CRP","unit":"m","model_value":2.2,"model_status":"extracted","model_source":"Section 1954"},{"key":"h_laundry","label":"Floor to ceiling in the middle of the laundry","unit":"m","model_value":2.2,"model_status":"extracted","model_source":"Section 1954"}]},{"id":"H-006","title":"Basement stairs","why":"Corresponds to ladders between decks. The inside stair goes up to the ground floor; the outside stair is at the north-east wall.","locator":{"level":"Basement","room":"Corridor"},"photos_wanted":2,"measurements":[{"key":"in_width","label":"Inside stair: width","unit":"m"},{"key":"in_steps","label":"Inside stair: number of steps","unit":"pcs"},{"key":"storey","label":"Basement floor to ground floor (storey height)","unit":"m"},{"key":"out_width","label":"Outside stair: width","unit":"m"},{"key":"out_steps","label":"Outside stair: number of steps","unit":"pcs"}]},{"id":"H-007","title":"Basement windows","why":"Practice in locating openings in a wall – like windows in a deckhouse. The drawing has one window to the north-west (laundry) and two light wells to the south-east. Create one item per window with the distance from the nearest corner.","locator":{"level":"Basement"},"photos_wanted":1,"measurements":[{"key":"from_corner","label":"Nearest corner to window edge","unit":"m"},{"key":"width","label":"Opening width","unit":"m"},{"key":"height","label":"Opening height","unit":"m","model_value":0.5,"model_status":"extracted","model_source":"Section 1954"},{"key":"sill","label":"Floor to bottom of opening","unit":"m","model_value":1.7,"model_status":"extracted","model_source":"Section 1954"},{"key":"wall","label":"Wall thickness at the opening","unit":"mm","model_value":310,"model_status":"extracted","model_source":"Specification 1954: 31 cm concrete"}]},{"id":"H-008","title":"Check the meter against a tape measure","why":"The same three distances with laser and with tape. Shows the meter reference (rear/front edge) and whether we can trust it. The laser fills the laser fields; type the tape values in by hand.","locator":{"level":"Basement"},"measurements":[{"key":"k1_laser","label":"Short distance (approx. 1 m) – laser","unit":"m"},{"key":"k1_tape","label":"Short distance – tape","unit":"m","method":"tape"},{"key":"k2_laser","label":"Medium distance (approx. 3 m) – laser","unit":"m"},{"key":"k2_tape","label":"Medium distance – tape","unit":"m","method":"tape"},{"key":"k3_laser","label":"Long distance (laundry diagonal) – laser","unit":"m"},{"key":"k3_tape","label":"Long distance – tape","unit":"m","method":"tape"}]},{"id":"H-009","title":"Photo series for 3D trial","why":"Choose an object with known dimensions (e.g. a bookcase). Take 20–40 overlapping photos all the way round, and measure one edge with the laser as scale.","locator":{"level":"Basement"},"photos_wanted":20,"measurements":[{"key":"scale","label":"Known edge (scale)","unit":"m"}]}],"tolerance_mm":20}</script>
 <script>
 {
-const APP_VERSION = '0.3.2';
+const APP_VERSION = '0.3.3';
 const BOSCH = { svc: '02a6c0d0-0451-4000-b000-fb3210111989', chr: '02a6c0d1-0451-4000-b000-fb3210111989', sync: [0xC0, 0x55, 0x02, 0x01, 0x00, 0x1A] };
 const METHODS = [['laser-ble','Laser (Bluetooth)'],['laser-manual','Laser, read off'],['tape','Tape measure'],['folding-rule','Folding rule'],['estimate','Estimate'],['other','Other']];
 const UNITS = ['m','mm','deg','pcs','text'];
@@ -583,7 +583,7 @@ function renderMeter() {
 }
 
 /* ---------- photo on reading (phone camera) ---------- */
-const CAM = { stream: null, box: null, video: null, ov: null, small: null, timer: null, buf: [], err: '', starting: null };
+const CAM = { stream: null, box: null, video: null, ov: null, small: null, timer: null, buf: [], err: '', starting: null, dot: null, dotCanvas: null };
 function camWanted() { return !!S.settings.camOnReading && S.tab === 'item'; }
 /* Finds a laser dot: the most saturated green (or red) spot. The core of the dot is often blown out to white,
    so the centroid is computed from the coloured rim around it. Many similar spots (e.g. green paint) = no dot. */
@@ -637,7 +637,7 @@ async function camStart() {
   return CAM.starting;
 }
 function camStop() {
-  clearInterval(CAM.timer); CAM.timer = null; CAM.buf = [];
+  clearInterval(CAM.timer); CAM.timer = null; CAM.buf = []; CAM.dot = null;
   if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop());
   CAM.stream = null; if (CAM.video) CAM.video.srcObject = null; if (CAM.box) CAM.box.remove();
 }
@@ -651,34 +651,50 @@ function camSample() {
   const v = CAM.video; if (!CAM.stream || !v || !v.videoWidth) return;
   const { spot, w, h } = spotIn(v, v.videoWidth, v.videoHeight);
   const t = Date.now(); CAM.buf.push({ t, spot }); while (CAM.buf.length && CAM.buf[0].t < t - 2500) CAM.buf.shift();
+  if (spot) keepDotFrame(v, spot, t);
   const o = CAM.ov; if (o.width !== w || o.height !== h) { o.width = w; o.height = h; }
   const og = o.getContext('2d'); og.clearRect(0, 0, w, h);
   if (spot) { og.lineWidth = 2; og.strokeStyle = 'rgba(0,0,0,.6)'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 11, 0, 7); og.stroke(); og.strokeStyle = '#7CFC8A'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 9, 0, 7); og.stroke(); }
   const st = CAM.box.querySelector('.camst'); const txt = spot ? '<b>Laser dot found</b> · photo taken on next reading' : 'No laser dot in view · photo taken on next reading';
   if (st.innerHTML !== txt) st.innerHTML = txt;
 }
+/* The meter switches the laser off as it measures, so the frame at the reading usually has no dot.
+   The sampler therefore keeps the last full frame in which the dot was visible. */
+function frameSize(vw, vh) { const max = S.settings.photoMax || 4096; const k = Math.min(1, max / Math.max(vw, vh)); return [Math.round(vw * k), Math.round(vh * k)]; }
+function keepDotFrame(v, spot, t) {
+  const [W, H] = frameSize(v.videoWidth, v.videoHeight);
+  const c = CAM.dotCanvas || (CAM.dotCanvas = document.createElement('canvas'));
+  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+  c.getContext('2d').drawImage(v, 0, 0, W, H);
+  CAM.dot = { t, spot, W, H };
+}
 /* Takes the photo the moment the reading arrives. The dot is searched for in the photo itself first;
    if the laser switched off after the reading, the best dot from the last 2 seconds before is used. */
 async function camCapture() {
   const v = CAM.video; if (!CAM.stream || !v || !v.videoWidth) return null;
-  const vw = v.videoWidth, vh = v.videoHeight, max = S.settings.photoMax || 4096;
-  const k = Math.min(1, max / Math.max(vw, vh)), W = Math.round(vw * k), H = Math.round(vh * k);
+  const [W, H] = frameSize(v.videoWidth, v.videoHeight);
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(v, 0, 0, W, H);
   const t0 = Date.now();
-  let { spot } = spotIn(c, W, H);
+  let { spot } = spotIn(c, W, H); let src = c, age = 0, w = W, h = H;
   if (spot) spot.from = 'image';
-  else {
+  else if (CAM.dot && CAM.dotCanvas && t0 - CAM.dot.t <= 2000) {
+    // laser already off: save the last frame where the dot was visible
+    src = CAM.dotCanvas; w = CAM.dot.W; h = CAM.dot.H; age = t0 - CAM.dot.t;
+    spot = Object.assign({}, CAM.dot.spot, { from: 'image' });
+  } else {
     const prev = CAM.buf.filter(b => b.spot && b.t > t0 - 2000).sort((a, b) => b.spot.score - a.spot.score)[0];
     if (prev) spot = Object.assign({}, prev.spot, { from: 'before' });
   }
-  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85)); if (!blob) return null;
-  return { blob, W, H, spot };
+  CAM.dot = null;
+  const blob = await new Promise(r => src.toBlob(r, 'image/jpeg', 0.85)); if (!blob) return null;
+  return { blob, W: w, H: h, spot, age };
 }
 async function addShot(item, spec, rd, shot) {
   const en = entry(item.id, true); const id = uid();
   await dbPut('photos', id, { blob: shot.blob, type: 'image/jpeg' });
   const ph = { id, taken: nowIso(), caption: `${spec.label}: ${fmtNum(rd.m, 'm')} m`, width: shot.W, height: shot.H, bytes: shot.blob.size, source: 'reading', meas_key: spec.key };
   if (shot.spot) ph.spot = shot.spot;
+  if (shot.age) ph.frame_age_ms = Math.round(shot.age);
   en.photos.push(ph);
   const m = en.measurements.find(x => x.key === spec.key); if (m) m.photo_id = id;
   en.updated = nowIso(); await saveRes();
@@ -724,7 +740,7 @@ async function photoSheet(item, id) {
   const en = entry(item.id); const ph = en.photos.find(p => p.id === id); if (!ph) return;
   const sp = ph.spot;
   openSheet(`<div class="phwrap"><img alt="" id="bigImg">${sp ? `<span class="ring" style="left:${sp.x * 100}%;top:${sp.y * 100}%"></span>` : ''}</div>
-  ${ph.source === 'reading' ? `<p class="note">${sp ? (sp.from === 'image' ? 'The laser dot was found in the image and is marked with a ring.' : 'The laser dot was found just before the reading and is marked with a ring.') : 'Taken at the reading. The laser dot was not found in the image.'}</p>` : ''}
+  ${ph.source === 'reading' ? `<p class="note">${sp ? (sp.from === 'image' ? (ph.frame_age_ms ? `The photo is from ${(ph.frame_age_ms / 1000).toFixed(1)} s before the reading, while the laser was still on. The dot is marked with a ring.` : 'The laser dot was found in the image and is marked with a ring.') : 'The laser dot was found just before the reading and is marked with a ring.') : 'Taken at the reading. The laser dot was not found in the image.'}</p>` : ''}
   <label class="f" for="cap">Caption</label><input id="cap" value="${esc(ph.caption)}" placeholder="What does the photo show?">
   <p class="note">${new Date(ph.taken).toLocaleString('en-GB')} · ${ph.width ? ph.width + '×' + ph.height + ' · ' : ''}${Math.round(ph.bytes / 1024)} kB</p>
   <div class="row"><button class="pri" id="ok">Close</button><button class="ghost" id="delPh">Delete photo</button></div>`);
@@ -824,7 +840,7 @@ function buildResult() {
     const fileOf = {};
     const photos = e.photos.map((ph, i) => { const file = `photos/${safeName(item.id)}_${String(i + 1).padStart(2, '0')}.jpg`; photoFiles.push({ id: ph.id, file }); fileOf[ph.id] = file;
       const o = { file, taken: ph.taken }; if (ph.caption) o.caption = ph.caption; if (ph.width) { o.width = ph.width; o.height = ph.height; } if (ph.bytes) o.bytes = ph.bytes; if (ph.original_name) o.original_name = ph.original_name;
-      if (ph.source) o.source = ph.source; if (ph.meas_key) o.measurement_key = ph.meas_key; if (ph.spot) o.laser_spot = { x: ph.spot.x, y: ph.spot.y, score: ph.spot.score, from: ph.spot.from }; return o; });
+      if (ph.source) o.source = ph.source; if (ph.meas_key) o.measurement_key = ph.meas_key; if (ph.frame_age_ms) o.frame_age_ms = ph.frame_age_ms; if (ph.spot) o.laser_spot = { x: ph.spot.x, y: ph.spot.y, score: ph.spot.score, from: ph.spot.from }; return o; });
     const ms = e.measurements.filter(hasVal).map(m => { const o = { key: m.key, label: m.label, value: m.value, unit: m.unit, method: m.method, status: m.status, taken: m.taken };
       for (const k of ['from', 'to', 'meter_reference', 'raw', 'note']) if (m[k]) o[k] = m[k]; if (typeof m.height_m === 'number') o.height_m = m.height_m; if (m.photo_id && fileOf[m.photo_id]) o.photo = fileOf[m.photo_id]; return o; });
     const loc = Object.fromEntries(Object.entries(e.locator || {}).filter(([, v]) => v));
