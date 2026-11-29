@@ -123,7 +123,7 @@ main{padding:16px 0 24px}
 <script type="application/json" data-package="HOUSE-BSMT">{"format":"survey-package/1","package_id":"HOUSE-BSMT","version":"7","created":"2026-11-20","description":"Trial survey of the house as 'ship 0', starting in the basement. Model values are read from the 1954 building file (dwg. 804/216, May 1953, scale 1:100). The survey shows what matches and what has changed.","object":{"id":"HOUSE","name":"The house (ship 0)","kind":"building","model_file":"house_model.json"},"reference":{"origin":{"id":"CRP","name":"Northernmost corner of the basement","description":"Inside corner at floor level in the pantry, between the north-east and north-west walls. Confirmed by the owner 2026-11-19 (photo with green marking). Mark it permanently, e.g. tape with a cross."},"axes":{"x":"along the north-east wall towards the south-east (towards the road) – the wall on your left when you stand in the CRP with your back to the corner","y":"along the north-west wall towards the south-west – the wall on your right","z":"up from the basement floor at the CRP"},"note":"Same orientation as the ships' system: x 'forward', y to the right, z up. The house is 8.40 m along y and 9.84 m along x outside; the basement outer walls are 31 cm concrete (1954)."},"locator_fields":[{"key":"level","label":"Level","options":["Basement","Ground floor","First floor","Attic","Outside"]},{"key":"room","label":"Room"},{"key":"surface","label":"Wall/surface"}],"group_by":"level","statuses":["confirmed","extracted","assumed"],"default_status":"confirmed","items":[{"id":"H-000","title":"Mark the CRP and the axes","why":"All other measurements are taken from this point. Photograph the corner with the mark, and one photo along each axis. If there are shelves in the pantry, mark the corner as close to the floor as possible.","locator":{"level":"Basement","room":"Pantry"},"photos_wanted":3,"measurements":[]},{"id":"H-001","title":"The pantry (CRP room)","why":"The room where the origin is. x and y were check-measured by the owner 2026-11-19 and match the drawing within ±2 cm. Missing: the diagonal and a photo of the corner.","locator":{"level":"Basement","room":"Pantry"},"measurements":[{"key":"lx","label":"Along x (north-east wall)","unit":"m","from":"CRP","to":"partition wall to corridor","model_value":2.49,"model_status":"confirmed","model_source":"Basement plan 1954; check-measured 2026-11-19 (±2 cm)","height_m":0.1},{"key":"ly","label":"Along y (north-west wall)","unit":"m","from":"CRP","to":"partition wall to laundry","model_value":3.46,"model_status":"confirmed","model_source":"Basement plan 1954; check-measured 2026-11-19 (±2 cm)","height_m":0.1},{"key":"diag","label":"Diagonal from CRP","unit":"m","model_value":4.263,"model_status":"assumed","model_source":"Calculated from 2.49 and 3.46","height_m":0.1}],"state":"partial"},{"id":"H-002","title":"Laundry and drying room","why":"The largest room in the basement (west of the pantry).","locator":{"level":"Basement","room":"Laundry and drying room"},"photos_wanted":1,"measurements":[{"key":"lx","label":"Length in x direction","unit":"m","model_value":5.53,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"ly","label":"Length in y direction","unit":"m","model_value":4.2,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"diag","label":"Diagonal","unit":"m","model_value":6.944,"model_status":"assumed","model_source":"Calculated","height_m":0.1}]},{"id":"H-003","title":"Boiler room","why":"The room in the south/west corner towards the road.","locator":{"level":"Basement","room":"Boiler room"},"photos_wanted":1,"measurements":[{"key":"lx","label":"Length in x direction","unit":"m","model_value":3.57,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"ly","label":"Length in y direction","unit":"m","model_value":4.66,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"diag","label":"Diagonal","unit":"m","model_value":5.87,"model_status":"assumed","model_source":"Calculated","height_m":0.1}]},{"id":"H-004","title":"Spare room","why":"The room in the east corner towards the road.","locator":{"level":"Basement","room":"Spare room"},"photos_wanted":1,"measurements":[{"key":"lx","label":"Length in x direction","unit":"m","model_value":3.57,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"ly","label":"Length in y direction","unit":"m","model_value":3.0,"model_status":"extracted","model_source":"Basement plan 1954","height_m":0.1},{"key":"diag","label":"Diagonal","unit":"m","model_value":4.663,"model_status":"assumed","model_source":"Calculated","height_m":0.1}]},{"id":"H-005","title":"Ceiling height","why":"Corresponds to deck height on the ship. Measure at the CRP and in the middle of the laundry; measure to the ceiling, not to beams or pipes.","locator":{"level":"Basement"},"measurements":[{"key":"h_crp","label":"Floor to ceiling at CRP","unit":"m","model_value":2.2,"model_status":"extracted","model_source":"Section 1954"},{"key":"h_laundry","label":"Floor to ceiling in the middle of the laundry","unit":"m","model_value":2.2,"model_status":"extracted","model_source":"Section 1954"}]},{"id":"H-006","title":"Basement stairs","why":"Corresponds to ladders between decks. The inside stair goes up to the ground floor; the outside stair is at the north-east wall.","locator":{"level":"Basement","room":"Corridor"},"photos_wanted":2,"measurements":[{"key":"in_width","label":"Inside stair: width","unit":"m"},{"key":"in_steps","label":"Inside stair: number of steps","unit":"pcs"},{"key":"storey","label":"Basement floor to ground floor (storey height)","unit":"m"},{"key":"out_width","label":"Outside stair: width","unit":"m"},{"key":"out_steps","label":"Outside stair: number of steps","unit":"pcs"}]},{"id":"H-007","title":"Basement windows","why":"Practice in locating openings in a wall – like windows in a deckhouse. The drawing has one window to the north-west (laundry) and two light wells to the south-east. Create one item per window with the distance from the nearest corner.","locator":{"level":"Basement"},"photos_wanted":1,"measurements":[{"key":"from_corner","label":"Nearest corner to window edge","unit":"m"},{"key":"width","label":"Opening width","unit":"m"},{"key":"height","label":"Opening height","unit":"m","model_value":0.5,"model_status":"extracted","model_source":"Section 1954"},{"key":"sill","label":"Floor to bottom of opening","unit":"m","model_value":1.7,"model_status":"extracted","model_source":"Section 1954"},{"key":"wall","label":"Wall thickness at the opening","unit":"mm","model_value":310,"model_status":"extracted","model_source":"Specification 1954: 31 cm concrete"}]},{"id":"H-008","title":"Check the meter against a tape measure","why":"The same three distances with laser and with tape. Shows the meter reference (rear/front edge) and whether we can trust it. The laser fills the laser fields; type the tape values in by hand.","locator":{"level":"Basement"},"measurements":[{"key":"k1_laser","label":"Short distance (approx. 1 m) – laser","unit":"m"},{"key":"k1_tape","label":"Short distance – tape","unit":"m","method":"tape"},{"key":"k2_laser","label":"Medium distance (approx. 3 m) – laser","unit":"m"},{"key":"k2_tape","label":"Medium distance – tape","unit":"m","method":"tape"},{"key":"k3_laser","label":"Long distance (laundry diagonal) – laser","unit":"m"},{"key":"k3_tape","label":"Long distance – tape","unit":"m","method":"tape"}]},{"id":"H-009","title":"Photo series for 3D trial","why":"Choose an object with known dimensions (e.g. a bookcase). Take 20–40 overlapping photos all the way round, and measure one edge with the laser as scale.","locator":{"level":"Basement"},"photos_wanted":20,"measurements":[{"key":"scale","label":"Known edge (scale)","unit":"m"}]}],"tolerance_mm":20}</script>
 <script>
 {
-const APP_VERSION = '0.3.3';
+const APP_VERSION = '0.3.4';
 const BOSCH = { svc: '02a6c0d0-0451-4000-b000-fb3210111989', chr: '02a6c0d1-0451-4000-b000-fb3210111989', sync: [0xC0, 0x55, 0x02, 0x01, 0x00, 0x1A] };
 const METHODS = [['laser-ble','Laser (Bluetooth)'],['laser-manual','Laser, read off'],['tape','Tape measure'],['folding-rule','Folding rule'],['estimate','Estimate'],['other','Other']];
 const UNITS = ['m','mm','deg','pcs','text'];
@@ -195,7 +195,7 @@ const S = {
   builtin: {}, pkgs: {}, active: null, res: null,
   tab: 'list', itemId: null, filter: 'open', q: '', armed: null,
   last: null,
-  settings: { surveyor: '', meterRef: 'rear', photoMax: 2048, keepAlive: true, showHeartbeat: false, heightDefault: '', camOnReading: false, laserColor: 'green' },
+  settings: { surveyor: '', meterRef: 'rear', photoMax: 2048, keepAlive: true, showHeartbeat: false, heightDefault: '', camOnReading: false, laserColor: 'green', camExposure: 0 },
   meter: { state: 'off', dev: null, chr: null, want: false, sim: false, log: [], timer: null, bound: new WeakSet() },
   thumbs: new Map(), downloads: null
 };
@@ -330,7 +330,7 @@ function renderItem() {
   }
   html += `<h3 style="margin-top:22px">Measurements</h3>
   <label class="chk"><input type="checkbox" id="camTg" ${S.settings.camOnReading ? 'checked' : ''}> Photo with the phone camera on every reading</label>`;
-  if (S.settings.camOnReading) html += `<div id="camSlot"></div>`;
+  if (S.settings.camOnReading) html += `<div id="camSlot"></div><div id="camCtl"></div>`;
   const rows = rowsFor(item);
   if (!rows.length) html += `<p class="note">No planned measurements. Add the ones you take.</p>`;
   for (const r of rows) {
@@ -558,7 +558,8 @@ function renderMeter() {
   <label class="chk"><input type="checkbox" id="camOn" ${S.settings.camOnReading ? 'checked' : ''}> Take a photo with the phone camera when a reading arrives</label>
   <label class="f" for="lcol">Laser colour (used to find the dot in the image)</label>
   <select id="lcol"><option value="green"${S.settings.laserColor !== 'red' ? ' selected' : ''}>Green (GLM 50-27 CG)</option><option value="red"${S.settings.laserColor === 'red' ? ' selected' : ''}>Red</option></select>
-  <p class="note">Hold the phone firmly together with the meter so the camera sees what the laser hits. The dot is found best indoors at short range. The photo is saved even when the dot is not found.</p>
+  <p class="note">Hold the phone and the meter together so the camera sees what the laser hits, and hold still until the reading arrives. The meter switches the laser off as it measures; the app compares the pictures from just before and at the reading to find the dot. The photo is saved even when the dot is not found.</p>
+  <p class="note">Camera controls on this phone: ${esc(S.camCaps || 'not known yet – open an item with the camera on')}</p>
   <label class="f" for="ref">Meter reference edge (as set on the meter)</label>
   <select id="ref">${REFS.map(([k, l]) => `<option value="${k}"${S.settings.meterRef === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
   <label class="chk"><input type="checkbox" id="ka" ${S.settings.keepAlive ? 'checked' : ''}> Keep the meter awake (sends sync every 4 minutes)</label>
@@ -583,35 +584,90 @@ function renderMeter() {
 }
 
 /* ---------- photo on reading (phone camera) ---------- */
-const CAM = { stream: null, box: null, video: null, ov: null, small: null, timer: null, buf: [], err: '', starting: null, dot: null, dotCanvas: null };
+const CAM = { stream: null, box: null, video: null, ov: null, small: null, timer: null, buf: [], err: '', starting: null, dot: null, ring: [], track: null, caps: null };
 function camWanted() { return !!S.settings.camOnReading && S.tab === 'item'; }
-/* Finds a laser dot: the most saturated green (or red) spot. The core of the dot is often blown out to white,
-   so the centroid is computed from the coloured rim around it. Many similar spots (e.g. green paint) = no dot. */
-function findLaserSpot(d, w, h, color) {
-  const red = color === 'red'; const sc = new Float32Array(w * h); let best = 0, bi = -1;
-  for (let i = 0, p = 0; i < w * h; i++, p += 4) {
-    const r = d[p], g = d[p + 1], b = d[p + 2];
-    const dom = red ? r - Math.max(g, b) : g - Math.max(r, b);
-    const v = dom > 0 ? dom * (red ? r : g) / 255 : 0;
-    sc[i] = v; if (v > best) { best = v; bi = i; }
-  }
-  if (best < 40) return null;
-  const bx = bi % w, by = (bi / w) | 0, R = Math.max(6, Math.round(w / 40)), lim = best * 0.5;
+/* ---- laser dot finder (v0.3.4) ----
+   Analysis runs on a 640 px wide copy of the frame, so a dot of a few pixels survives.
+   1. Colour: a small spot that is brighter than its surroundings and greener (or redder) than they are.
+      Under warm room light the dot's core is blown out to white and only slightly green, so the test is
+      relative to the local background, not absolute.
+   2. Change: the meter switches the laser off as it measures. Comparing a frame from just before the reading
+      with the frame at the reading (aligned for hand movement), the dot is the small spot that suddenly got
+      darker and lost its green. Lamps, paint and reflections are in both frames and cancel out. */
+const AW = 640;
+function chroma(r, g, b, red) { return red ? r - Math.max(g, b) : g - Math.max(r, b); }
+function boxMean(src, w, h, R) {
+  const W1 = w + 1, I = new Float64Array(W1 * (h + 1));
+  for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += src[y * w + x]; I[(y + 1) * W1 + x + 1] = I[y * W1 + x + 1] + row; } }
+  const out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - R), y1 = Math.min(h, y + R + 1);
+    for (let x = 0; x < w; x++) { const x0 = Math.max(0, x - R), x1 = Math.min(w, x + R + 1);
+      out[y * w + x] = (I[y1 * W1 + x1] - I[y0 * W1 + x1] - I[y1 * W1 + x0] + I[y0 * W1 + x0]) / ((y1 - y0) * (x1 - x0)); } }
+  return out;
+}
+/* peak of a score map, accepted only if it is a small compact spot (not an edge or a large area) */
+function compactPeak(sc, w, h, R, minScore) {
+  let best = 0, bi = -1; for (let i = 0; i < sc.length; i++) if (sc[i] > best) { best = sc[i]; bi = i; }
+  if (best < minScore) return null;
+  const bx = bi % w, by = (bi / w) | 0, lim = best * 0.5;
   let sx = 0, sy = 0, sw = 0, inside = 0, outside = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const v = sc[y * w + x]; if (v < lim) continue;
     if (Math.abs(x - bx) <= R && Math.abs(y - by) <= R) { sx += x * v; sy += y * v; sw += v; inside++; } else outside++;
   }
   if (outside > inside * 2 + 4) return null;
-  return { x: Math.round((sx / sw + 0.5) / w * 10000) / 10000, y: Math.round((sy / sw + 0.5) / h * 10000) / 10000, score: Math.round(best) };
+  return { x: Math.round((sx / sw + 0.5) / w * 10000) / 10000, y: Math.round((sy / sw + 0.5) / h * 10000) / 10000, score: Math.round(Math.min(best, 255)) };
 }
-function spotIn(src, W, H) {
-  const w = 320, h = Math.max(1, Math.round(320 * H / W));
+function findLaserSpot(d, w, h, color) {
+  const red = color === 'red', n = w * h, L = new Float32Array(n), C = new Float32Array(n);
+  for (let i = 0, p = 0; i < n; i++, p += 4) { const r = d[p], g = d[p + 1], b = d[p + 2]; L[i] = (r + g + b) / 3; C[i] = chroma(r, g, b, red); }
+  const R = Math.max(4, Math.round(w / 80)), mL = boxMean(L, w, h, R), mC = boxMean(C, w, h, R), sc = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const ex = L[i] - mL[i], cs = C[i] - mC[i];
+    if (C[i] >= 2 && cs > 3) sc[i] = (Math.max(0, ex) + C[i]) * Math.min(cs, 40) / 12;
+  }
+  return compactPeak(sc, w, h, Math.max(6, Math.round(w / 40)), 40);
+}
+/* hand movement between two frames: the shift (dx, dy) that best lines them up */
+function alignShift(A, B, w, h) {
+  const gw = w >> 1, gh = h >> 1, ga = new Float32Array(gw * gh), gb = new Float32Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const p = ((y * 2) * w + x * 2) * 4, q = y * gw + x; ga[q] = A[p] + A[p + 1] + A[p + 2]; gb[q] = B[p] + B[p + 1] + B[p + 2]; }
+  const S = 10, m = S + 2; let best = Infinity, bdx = 0, bdy = 0;
+  for (let dy = -S; dy <= S; dy++) for (let dx = -S; dx <= S; dx++) {
+    let sad = 0;
+    for (let y = m; y < gh - m; y += 2) for (let x = m; x < gw - m; x += 2) sad += Math.abs(ga[y * gw + x] - gb[(y + dy) * gw + x + dx]);
+    if (sad < best) { best = sad; bdx = dx; bdy = dy; }
+  }
+  const fx = bdx * 2, fy = bdy * 2, M = 2 * m + 2; let rx = fx, ry = fy; best = Infinity;
+  for (let dy = fy - 1; dy <= fy + 1; dy++) for (let dx = fx - 1; dx <= fx + 1; dx++) {
+    let sad = 0;
+    for (let y = M; y < h - M; y += 3) for (let x = M; x < w - M; x += 3) { const p = (y * w + x) * 4, q = ((y + dy) * w + x + dx) * 4; sad += Math.abs(A[p] + A[p + 1] + A[p + 2] - B[q] - B[q + 1] - B[q + 2]); }
+    if (sad < best) { best = sad; rx = dx; ry = dy; }
+  }
+  return [rx, ry];
+}
+/* before: frame with the laser on; after: frame at the reading (laser off). Same size. */
+function findDotByChange(before, after, w, h, color) {
+  const red = color === 'red', [dx, dy] = alignShift(before, after, w, h), sc = new Float32Array(w * h), M = 24;
+  for (let y = M; y < h - M; y++) for (let x = M; x < w - M; x++) {
+    const p = (y * w + x) * 4, q = ((y + dy) * w + x + dx) * 4;
+    const lb = (before[p] + before[p + 1] + before[p + 2]) / 3, la = (after[q] + after[q + 1] + after[q + 2]) / 3;
+    const cb = chroma(before[p], before[p + 1], before[p + 2], red), ca = chroma(after[q], after[q + 1], after[q + 2], red);
+    const drop = lb - la, dc = cb - ca;
+    if (drop > 20 && cb >= 1 && dc > 2) sc[y * w + x] = drop + 3 * dc;
+  }
+  const s = compactPeak(sc, w, h, Math.max(6, Math.round(w / 40)), 60);
+  if (s) { s.dx = dx; s.dy = dy; }
+  return s;
+}
+function analysisFrame(src, W, H) {
+  const w = Math.min(AW, W), h = Math.max(1, Math.round(w * H / W));
   const c = CAM.small || (CAM.small = document.createElement('canvas'));
   if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, w, h);
-  return { spot: findLaserSpot(g.getImageData(0, 0, w, h).data, w, h, S.settings.laserColor), w, h };
+  return { data: g.getImageData(0, 0, w, h).data, w, h };
 }
+function spotIn(src, W, H) { const a = analysisFrame(src, W, H); return { spot: findLaserSpot(a.data, a.w, a.h, S.settings.laserColor), w: a.w, h: a.h, a }; }
 async function camStart() {
   if (CAM.stream) return true;
   if (CAM.starting) return CAM.starting;
@@ -625,9 +681,10 @@ async function camStart() {
         CAM.box.innerHTML = '<video muted playsinline autoplay></video><canvas aria-hidden="true"></canvas><div class="camst" aria-live="polite">Starting camera …</div>';
         CAM.video = CAM.box.querySelector('video'); CAM.ov = CAM.box.querySelector('canvas');
       }
-      CAM.stream = st; CAM.err = ''; CAM.buf = [];
+      CAM.stream = st; CAM.err = ''; CAM.buf = []; CAM.ring = [];
       CAM.video.srcObject = st; await CAM.video.play().catch(() => {});
-      clearInterval(CAM.timer); CAM.timer = setInterval(camSample, 150);
+      await camControlsInit(st.getVideoTracks()[0]);
+      clearTimeout(CAM.timer); CAM.timer = setTimeout(camTick, 150);
       return true;
     } catch (e) {
       CAM.err = e.name === 'NotAllowedError' ? 'The app has no access to the camera. Allow the camera for this site in Chrome (the lock next to the address) and try again.' : 'The camera could not be started: ' + e.message;
@@ -636,57 +693,117 @@ async function camStart() {
   })();
   return CAM.starting;
 }
+/* camera controls the phone lets Chrome use (they differ between phones). Exposure compensation darkens
+   the picture so the dot's core is not blown out to white. */
+const CAP_KEYS = ['exposureMode', 'exposureCompensation', 'exposureTime', 'iso', 'whiteBalanceMode', 'colorTemperature', 'focusMode', 'zoom', 'torch'];
+function capText(caps) {
+  const parts = CAP_KEYS.filter(k => caps && caps[k] !== undefined).map(k => { const v = caps[k];
+    return Array.isArray(v) ? `${k}: ${v.join('/')}` : typeof v === 'object' ? `${k}: ${v.min}…${v.max}${v.step ? ' (step ' + v.step + ')' : ''}` : `${k}: ${v}`; });
+  return parts.length ? parts.join(' · ') : 'none';
+}
+async function camControlsInit(track) {
+  CAM.track = track; let caps = {};
+  try { caps = track && track.getCapabilities ? track.getCapabilities() : {}; } catch (e) {}
+  CAM.caps = caps; const txt = capText(caps);
+  if (S.camCaps !== txt) { S.camCaps = txt; dbPut('kv', 'camcaps', txt); }
+  await applyExposure();
+}
+function expRange() { const c = CAM.caps && CAM.caps.exposureCompensation; return c && typeof c.min === 'number' && c.max > c.min ? c : null; }
+async function applyExposure() {
+  const r = expRange(); if (!r || !CAM.track) return;
+  const v = Math.min(r.max, Math.max(r.min, Number(S.settings.camExposure) || 0));
+  try { await CAM.track.applyConstraints({ advanced: [{ exposureCompensation: v }] }); } catch (e) { logLine('Exposure not applied: ' + e.message); }
+}
+function camControlsHtml() {
+  if (!CAM.stream) return '';
+  const r = expRange();
+  if (!r) return `<p class="note">This phone does not let Chrome change the camera exposure. Near bright lamps, switch the lights off if the dot is not found.</p>`;
+  const v = Math.min(r.max, Math.max(r.min, Number(S.settings.camExposure) || 0));
+  return `<label class="f" for="camExp">Picture brightness (darker helps near lamps and in daylight): <b id="camExpV">${fmtNum(v, 'deg')}</b> EV</label>
+    <input type="range" id="camExp" min="${r.min}" max="${r.max}" step="${r.step || 0.1}" value="${v}" style="min-height:36px;border:0;padding:0">`;
+}
 function camStop() {
-  clearInterval(CAM.timer); CAM.timer = null; CAM.buf = []; CAM.dot = null;
+  clearTimeout(CAM.timer); CAM.timer = null; CAM.buf = []; CAM.dot = null; CAM.ring = [];
   if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop());
-  CAM.stream = null; if (CAM.video) CAM.video.srcObject = null; if (CAM.box) CAM.box.remove();
+  CAM.stream = null; CAM.track = null; if (CAM.video) CAM.video.srcObject = null; if (CAM.box) CAM.box.remove();
 }
 function camMount() {
   const slot = $('#camSlot'); if (!slot) return;
   if (CAM.err) { slot.innerHTML = `<div class="warnbox">${esc(CAM.err)}</div><button class="ghost" id="camRetry">Retry camera</button>`; $('#camRetry').onclick = () => { CAM.err = ''; renderItem(); }; return; }
   if (CAM.box) { slot.appendChild(CAM.box); if (CAM.stream) CAM.video.play().catch(() => {}); }
+  const ctl = $('#camCtl');
+  if (ctl) {
+    ctl.innerHTML = camControlsHtml();
+    const el = $('#camExp');
+    if (el) { el.oninput = () => { $('#camExpV').textContent = fmtNum(Number(el.value), 'deg'); }; el.onchange = async () => { S.settings.camExposure = Number(el.value); await saveSettings(); await applyExposure(); }; }
+  }
   if (!CAM.stream) camStart().then(ok => { if (S.tab !== 'item') return; if (ok) camMount(); else if (CAM.err) renderItem(); });
+}
+const RING = 6;   // frames kept for the change test (about 1 s)
+/* the sampler adapts its pace to the phone: it never uses more than about half the time */
+function camTick() {
+  if (!CAM.stream) return;
+  const t = performance.now();
+  try { camSample(); } catch (e) {}
+  const used = performance.now() - t; CAM.tickMs = used;
+  CAM.timer = setTimeout(camTick, Math.max(150, Math.min(400, used * 2)));
 }
 function camSample() {
   const v = CAM.video; if (!CAM.stream || !v || !v.videoWidth) return;
-  const { spot, w, h } = spotIn(v, v.videoWidth, v.videoHeight);
+  const { spot, w, h, a } = spotIn(v, v.videoWidth, v.videoHeight);
   const t = Date.now(); CAM.buf.push({ t, spot }); while (CAM.buf.length && CAM.buf[0].t < t - 2500) CAM.buf.shift();
-  if (spot) keepDotFrame(v, spot, t);
+  // ring of recent frames: a small copy for the change test and a full copy for the photo
+  const [W, H] = frameSize(v.videoWidth, v.videoHeight);
+  const slot = CAM.ring.length < RING ? { canvas: document.createElement('canvas') } : CAM.ring.shift();
+  if (slot.canvas.width !== W || slot.canvas.height !== H) { slot.canvas.width = W; slot.canvas.height = H; }
+  slot.canvas.getContext('2d').drawImage(v, 0, 0, W, H);
+  Object.assign(slot, { t, small: new Uint8ClampedArray(a.data), w: a.w, h: a.h, W, H, spot });
+  CAM.ring.push(slot);
+  if (spot) {
+    // keep a separate copy of the last frame where the colour test saw the dot (the ring is overwritten)
+    const dc = (CAM.dot && CAM.dot.canvas) || document.createElement('canvas');
+    if (dc.width !== W || dc.height !== H) { dc.width = W; dc.height = H; }
+    dc.getContext('2d').drawImage(slot.canvas, 0, 0);
+    CAM.dot = { t, spot, W, H, canvas: dc };
+  }
   const o = CAM.ov; if (o.width !== w || o.height !== h) { o.width = w; o.height = h; }
   const og = o.getContext('2d'); og.clearRect(0, 0, w, h);
-  if (spot) { og.lineWidth = 2; og.strokeStyle = 'rgba(0,0,0,.6)'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 11, 0, 7); og.stroke(); og.strokeStyle = '#7CFC8A'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 9, 0, 7); og.stroke(); }
-  const st = CAM.box.querySelector('.camst'); const txt = spot ? '<b>Laser dot found</b> · photo taken on next reading' : 'No laser dot in view · photo taken on next reading';
+  if (spot) { og.lineWidth = 2; og.strokeStyle = 'rgba(0,0,0,.6)'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 13, 0, 7); og.stroke(); og.strokeStyle = '#7CFC8A'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 11, 0, 7); og.stroke(); }
+  const st = CAM.box.querySelector('.camst'); const txt = spot ? '<b>Laser dot found</b> · photo taken on next reading' : 'Dot not seen yet · it is also looked for when the reading arrives';
   if (st.innerHTML !== txt) st.innerHTML = txt;
 }
-/* The meter switches the laser off as it measures, so the frame at the reading usually has no dot.
-   The sampler therefore keeps the last full frame in which the dot was visible. */
 function frameSize(vw, vh) { const max = S.settings.photoMax || 4096; const k = Math.min(1, max / Math.max(vw, vh)); return [Math.round(vw * k), Math.round(vh * k)]; }
-function keepDotFrame(v, spot, t) {
-  const [W, H] = frameSize(v.videoWidth, v.videoHeight);
-  const c = CAM.dotCanvas || (CAM.dotCanvas = document.createElement('canvas'));
-  if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
-  c.getContext('2d').drawImage(v, 0, 0, W, H);
-  CAM.dot = { t, spot, W, H };
-}
-/* Takes the photo the moment the reading arrives. The dot is searched for in the photo itself first;
-   if the laser switched off after the reading, the best dot from the last 2 seconds before is used. */
+/* Takes the photo when the reading arrives. Order:
+   1. change test against the recent frames (the laser went off at the reading); the photo is the frame where the dot was on;
+   2. colour test in the frame at the reading;
+   3. the last frame where the colour test saw the dot (at most 2 s old);
+   4. only a position from earlier frames, on the photo at the reading (from: before). */
 async function camCapture() {
   const v = CAM.video; if (!CAM.stream || !v || !v.videoWidth) return null;
   const [W, H] = frameSize(v.videoWidth, v.videoHeight);
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(v, 0, 0, W, H);
-  const t0 = Date.now();
-  let { spot } = spotIn(c, W, H); let src = c, age = 0, w = W, h = H;
-  if (spot) spot.from = 'image';
-  else if (CAM.dot && CAM.dotCanvas && t0 - CAM.dot.t <= 2000) {
-    // laser already off: save the last frame where the dot was visible
-    src = CAM.dotCanvas; w = CAM.dot.W; h = CAM.dot.H; age = t0 - CAM.dot.t;
-    spot = Object.assign({}, CAM.dot.spot, { from: 'image' });
-  } else {
-    const prev = CAM.buf.filter(b => b.spot && b.t > t0 - 2000).sort((a, b) => b.spot.score - a.spot.score)[0];
-    if (prev) spot = Object.assign({}, prev.spot, { from: 'before' });
+  const t0 = Date.now(), now = analysisFrame(c, W, H), color = S.settings.laserColor;
+  let pick = null;
+  for (const f of (CAM.ring || []).slice().reverse()) {
+    if (t0 - f.t > 1500 || f.w !== now.w || f.h !== now.h) continue;
+    const s = findDotByChange(f.small, now.data, now.w, now.h, color);
+    if (s && (!pick || s.score > pick.spot.score)) pick = { spot: s, src: f.canvas, w: f.W, h: f.H, age: t0 - f.t };
+    if (pick && pick.spot.score >= 120) break;   // clear enough – no need to test older frames
   }
-  CAM.dot = null;
-  const blob = await new Promise(r => src.toBlob(r, 'image/jpeg', 0.85)); if (!blob) return null;
+  let spot, src = c, age = 0, w = W, h = H;
+  if (pick) { spot = { x: pick.spot.x, y: pick.spot.y, score: pick.spot.score, from: 'image', found_by: 'change' }; src = pick.src; w = pick.w; h = pick.h; age = pick.age; }
+  else {
+    const s = findLaserSpot(now.data, now.w, now.h, color);
+    if (s) spot = Object.assign(s, { from: 'image', found_by: 'colour' });
+    else if (CAM.dot && t0 - CAM.dot.t <= 2000) { src = CAM.dot.canvas; w = CAM.dot.W; h = CAM.dot.H; age = t0 - CAM.dot.t; spot = Object.assign({}, CAM.dot.spot, { from: 'image', found_by: 'colour' }); }
+    else {
+      const prev = CAM.buf.filter(b => b.spot && b.t > t0 - 2000).sort((a, b) => b.spot.score - a.spot.score)[0];
+      if (prev) spot = Object.assign({}, prev.spot, { from: 'before', found_by: 'colour' });
+    }
+  }
+  const blob = await new Promise(r => src.toBlob(r, 'image/jpeg', 0.85));
+  CAM.dot = null; CAM.ring = [];
+  if (!blob) return null;
   return { blob, W: w, H: h, spot, age };
 }
 async function addShot(item, spec, rd, shot) {
@@ -740,7 +857,7 @@ async function photoSheet(item, id) {
   const en = entry(item.id); const ph = en.photos.find(p => p.id === id); if (!ph) return;
   const sp = ph.spot;
   openSheet(`<div class="phwrap"><img alt="" id="bigImg">${sp ? `<span class="ring" style="left:${sp.x * 100}%;top:${sp.y * 100}%"></span>` : ''}</div>
-  ${ph.source === 'reading' ? `<p class="note">${sp ? (sp.from === 'image' ? (ph.frame_age_ms ? `The photo is from ${(ph.frame_age_ms / 1000).toFixed(1)} s before the reading, while the laser was still on. The dot is marked with a ring.` : 'The laser dot was found in the image and is marked with a ring.') : 'The laser dot was found just before the reading and is marked with a ring.') : 'Taken at the reading. The laser dot was not found in the image.'}</p>` : ''}
+  ${ph.source === 'reading' ? `<p class="note">${sp ? (sp.from === 'image' ? (ph.frame_age_ms ? `The photo is from ${(ph.frame_age_ms / 1000).toFixed(1)} s before the reading, while the laser was still on. The dot is marked with a ring.` : 'The laser dot was found in the image and is marked with a ring.') + (sp.found_by === 'change' ? ' It was found because it went out when the meter measured.' : '') : 'The laser dot was found just before the reading and is marked with a ring.') : 'Taken at the reading. The laser dot was not found in the image.'}</p>` : ''}
   <label class="f" for="cap">Caption</label><input id="cap" value="${esc(ph.caption)}" placeholder="What does the photo show?">
   <p class="note">${new Date(ph.taken).toLocaleString('en-GB')} · ${ph.width ? ph.width + '×' + ph.height + ' · ' : ''}${Math.round(ph.bytes / 1024)} kB</p>
   <div class="row"><button class="pri" id="ok">Close</button><button class="ghost" id="delPh">Delete photo</button></div>`);
@@ -840,7 +957,7 @@ function buildResult() {
     const fileOf = {};
     const photos = e.photos.map((ph, i) => { const file = `photos/${safeName(item.id)}_${String(i + 1).padStart(2, '0')}.jpg`; photoFiles.push({ id: ph.id, file }); fileOf[ph.id] = file;
       const o = { file, taken: ph.taken }; if (ph.caption) o.caption = ph.caption; if (ph.width) { o.width = ph.width; o.height = ph.height; } if (ph.bytes) o.bytes = ph.bytes; if (ph.original_name) o.original_name = ph.original_name;
-      if (ph.source) o.source = ph.source; if (ph.meas_key) o.measurement_key = ph.meas_key; if (ph.frame_age_ms) o.frame_age_ms = ph.frame_age_ms; if (ph.spot) o.laser_spot = { x: ph.spot.x, y: ph.spot.y, score: ph.spot.score, from: ph.spot.from }; return o; });
+      if (ph.source) o.source = ph.source; if (ph.meas_key) o.measurement_key = ph.meas_key; if (ph.frame_age_ms) o.frame_age_ms = ph.frame_age_ms; if (ph.spot) { o.laser_spot = { x: ph.spot.x, y: ph.spot.y, score: ph.spot.score, from: ph.spot.from }; if (ph.spot.found_by) o.laser_spot.found_by = ph.spot.found_by; } return o; });
     const ms = e.measurements.filter(hasVal).map(m => { const o = { key: m.key, label: m.label, value: m.value, unit: m.unit, method: m.method, status: m.status, taken: m.taken };
       for (const k of ['from', 'to', 'meter_reference', 'raw', 'note']) if (m[k]) o[k] = m[k]; if (typeof m.height_m === 'number') o.height_m = m.height_m; if (m.photo_id && fileOf[m.photo_id]) o.photo = fileOf[m.photo_id]; return o; });
     const loc = Object.fromEntries(Object.entries(e.locator || {}).filter(([, v]) => v));
@@ -974,6 +1091,7 @@ setInterval(renderChip, 15000);
   for (const id of await dbKeys('packages')) { const p = await dbGet('packages', id); if (validPackage(p)) S.pkgs[id] = p; }
   const st = await dbGet('kv', 'settings'); if (st) Object.assign(S.settings, st);
   S.meter.sim = !!(await dbGet('kv', 'sim'));
+  S.camCaps = (await dbGet('kv', 'camcaps')) || '';
   const act = await dbGet('kv', 'active');
   if (act && S.pkgs[act]) await activate(act);
   else if (Object.keys(S.pkgs).length) await activate(Object.keys(S.pkgs)[0]);
@@ -981,7 +1099,7 @@ setInterval(renderChip, 15000);
   try { if (window.claude && window.claude.use) S.downloads = await window.claude.use('downloads'); } catch (e) {}
 })();
 
-window.__survey = { parseBosch, makeZip, crc32, buildResult, simulate, findLaserSpot, CAM, S };
+window.__survey = { parseBosch, makeZip, crc32, buildResult, simulate, findLaserSpot, findDotByChange, alignShift, capText, CAM, S };
 }
 </script>
 </body>
