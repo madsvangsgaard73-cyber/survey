@@ -1141,7 +1141,7 @@ setInterval(renderChip, 15000);
   await idbOpen();
   try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
   for (const id of await dbKeys('packages')) { const p = await dbGet('packages', id); if (validPackage(p)) S.pkgs[id] = p; }
-  const st = await dbGet('kv', 'settings'); if (st) Object.assign(S.settings, st);
+  const st = await dbGet('kv', 'settings'); if (st) { const older = st.camTune === undefined; Object.assign(S.settings, st); if (older) S.settings.camExposure = -1; }   // 0.3.5: new default for the darker picture
   S.meter.sim = !!(await dbGet('kv', 'sim'));
   S.camCaps = (await dbGet('kv', 'camcaps')) || '';
   const act = await dbGet('kv', 'active');
