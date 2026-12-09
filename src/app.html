@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Survey</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -101,6 +102,9 @@ main{padding:16px 0 24px}
 .sheet img{width:100%;height:auto;display:block;background:var(--soft)}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:700;z-index:30;max-width:92vw;display:none}
 .toast.show{display:block}
+.upd{display:flex;gap:10px;align-items:center;border-top:3px solid var(--red);padding:6px 14px;max-width:760px;margin:0 auto}
+.upd[hidden]{display:none}
+.upd span{flex:1;font-weight:700;line-height:1.25}
 .navrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
 @media (prefers-reduced-motion:no-preference){.mrow.armed{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px rgb(228 0 43/.25)}}}
 @media (max-width:420px){.stats b{font-size:22px}.card{grid-template-columns:64px minmax(0,1fr)}}
@@ -110,7 +114,7 @@ main{padding:16px 0 24px}
 <header class="top"><div class="wrap">
   <div class="brand"><h1>Survey</h1><small id="hdrObj">No package selected</small></div>
   <div class="chip" id="chip" role="button" tabindex="0" aria-label="Meter"><span class="dot"></span><b id="chipVal">–</b></div>
-</div></header>
+</div><div class="upd" id="upd" role="status" hidden><span>A new version of the app is ready.</span><button class="pri" id="updBtn">Reload</button></div></header>
 <main><div class="wrap" id="view"></div></main>
 <nav class="tabs" aria-label="Tabs">
   <button data-tab="list">Checklist</button>
@@ -123,7 +127,7 @@ main{padding:16px 0 24px}
 <!--PACKAGES-->
 <script>
 {
-const APP_VERSION = '0.3.5';
+const APP_VERSION = '0.4.0';
 const BOSCH = { svc: '02a6c0d0-0451-4000-b000-fb3210111989', chr: '02a6c0d1-0451-4000-b000-fb3210111989', sync: [0xC0, 0x55, 0x02, 0x01, 0x00, 0x1A] };
 const METHODS = [['laser-ble','Laser (Bluetooth)'],['laser-manual','Laser, read off'],['tape','Tape measure'],['folding-rule','Folding rule'],['estimate','Estimate'],['other','Other']];
 const UNITS = ['m','mm','deg','pcs','text'];
@@ -980,7 +984,8 @@ function renderPkgs() {
     ${S.active === id ? '<span class="badge b-done">Active</span>' : `<button class="pri" data-act="${esc(id)}">Use</button>`}
     ${S.builtin[id] ? '' : `<button class="ghost" data-rm="${esc(id)}">Remove</button>`}</li>`; }).join('')}</ul>
   <div class="row" style="margin-top:14px"><label class="filebtn pri">Import package (.json)<input type="file" accept=".json,application/json" id="imp"></label></div>
-  <p class="note" style="margin-top:14px">App ${APP_VERSION} · data is stored only on this phone${DB.db ? '' : ' (temporarily – storage is not available here)'}. Export after every session.</p>`;
+  <p class="note" style="margin-top:14px">App ${APP_VERSION} · data is stored only on this phone${DB.db ? '' : ' (temporarily – storage is not available here)'}. Export after every session.</p>
+  <p class="note" id="offl">${esc(offlineText())}</p>`;
   view.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => { await activate(b.dataset.act); setTab('list'); });
   view.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => confirmSheet('Remove the package? The results are kept and come back if the package is imported again.', async () => {
     delete S.pkgs[b.dataset.rm]; await dbDel('packages', b.dataset.rm);
@@ -1128,6 +1133,35 @@ function renderExport() {
   };
 }
 
+/* ---------- offline (service worker) ---------- */
+// sw.js keeps the app on the phone. A new version waits until "Reload" is tapped – never by itself,
+// because a reload drops the meter connection.
+const OFF = { state: 'checking', waiting: null, asked: false };
+function offlineText() {
+  return { checking: 'Offline use: checking …', ready: 'Offline use: ready – the app opens without signal.',
+    first: 'Offline use: being set up – open the app once more with signal.',
+    none: 'Offline use: not available in this browser.', error: 'Offline use: not available (' + (OFF.err || '') + ').' }[OFF.state];
+}
+function offlineShow() { const el = document.getElementById('offl'); if (el) el.textContent = offlineText(); }
+function updateReady(w) { OFF.waiting = w; $('#upd').hidden = false; }
+$('#updBtn').onclick = () => { if (!OFF.waiting) { location.reload(); return; } OFF.asked = true; OFF.waiting.postMessage('skipWaiting'); };
+async function swSetup() {
+  if (!('serviceWorker' in navigator)) { OFF.state = 'none'; offlineShow(); return; }
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (OFF.asked) location.reload(); else { OFF.state = 'ready'; offlineShow(); } });
+    if (reg.waiting && navigator.serviceWorker.controller) updateReady(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing; if (!w) return;
+      w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) updateReady(w); });
+    });
+    OFF.state = navigator.serviceWorker.controller ? 'ready' : 'first'; offlineShow();
+    const check = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    setInterval(check, 30 * 60 * 1000);
+  } catch (e) { OFF.state = 'error'; OFF.err = e.message; offlineShow(); }
+}
+
 /* ---------- start ---------- */
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
 $('#chip').onclick = () => { if (S.meter.sim && S.meter.state !== 'on' && S.tab === 'item') simulate(); else setTab('meter'); };
@@ -1149,9 +1183,10 @@ setInterval(renderChip, 15000);
   else if (Object.keys(S.pkgs).length) await activate(Object.keys(S.pkgs)[0]);
   else render();
   try { if (window.claude && window.claude.use) S.downloads = await window.claude.use('downloads'); } catch (e) {}
+  swSetup();
 })();
 
-window.__survey = { parseBosch, makeZip, crc32, buildResult, simulate, findLaserSpot, findDotByChange, alignShift, capText, applyTuning, lowLightStep, tuneTarget, CAM, S };
+window.__survey = { parseBosch, makeZip, crc32, buildResult, simulate, findLaserSpot, findDotByChange, alignShift, capText, applyTuning, lowLightStep, tuneTarget, CAM, S, OFF };
 }
 </script>
 </body>

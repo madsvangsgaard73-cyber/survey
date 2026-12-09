@@ -1,9 +1,14 @@
-"""Builds dist/index.html: the app template with the built-in packages embedded.
+"""Builds dist/: index.html (the app template with the built-in packages embedded),
+sw.js (stamped with the app version and a hash of index.html) and the static files
+in src/static/ (manifest, icons).
 
 Usage: python tools/build.py [package.json ...]
 Without arguments, every file in packages/ is used (the house package first).
 """
+import hashlib
 import json
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -25,8 +30,19 @@ def main():
     dist = ROOT / "dist" / "index.html"
     dist.parent.mkdir(exist_ok=True)
     # bytes, so the file has LF line ends on every OS (Path.write_text would write CRLF on Windows)
-    dist.write_bytes(out.encode("utf-8"))
-    print(f"{dist} ({len(out.encode('utf-8')) // 1024} kB, {len(files)} packages)")
+    page = out.encode("utf-8")
+    dist.write_bytes(page)
+    print(f"{dist} ({len(page) // 1024} kB, {len(files)} packages)")
+
+    # service worker: a new stamp for every change of index.html, so the phone sees the update
+    version = re.search(r"const APP_VERSION = '([^']+)'", tpl).group(1)
+    stamp = f"{version}+{hashlib.sha256(page).hexdigest()[:10]}"
+    sw = (ROOT / "src" / "sw.js").read_text(encoding="utf-8")
+    assert "@@VERSION@@" in sw
+    (dist.parent / "sw.js").write_bytes(sw.replace("@@VERSION@@", stamp).encode("utf-8"))
+    for f in sorted((ROOT / "src" / "static").iterdir()):
+        shutil.copyfile(f, dist.parent / f.name)
+    print(f"sw.js {stamp}; static: {', '.join(f.name for f in sorted((ROOT / 'src' / 'static').iterdir()))}")
 
 
 if __name__ == "__main__":
