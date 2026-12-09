@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<title>Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  field notebook for surveying: short, precise, usable with cold fingers
+   IDEA   a surveyor's field book: numbered items, big numbers, red signal colour for "waiting"
+   PICTURE the active measurement is the picture: big number on top, rows that fill up
+   COLOUR white/black, signal red #e4002b, one grey; night #0e0e0e
+   TYPE   Archivo wide 800 for numbers and titles, Archivo for text; LAYOUT one column, fixed tabs at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f3f3,#1a1a1a);--red:#e4002b;--ok:light-dark(#0a7a3d,#5cd08f);--warn:light-dark(#9a6200,#f0b44c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:20px}h2{font-size:26px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);border-radius:0;font-weight:700;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{border-color:var(--line)}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px;width:100%;border-radius:0}
+textarea{min-height:88px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+header.top .wrap{display:flex;gap:10px;align-items:center;min-height:58px}
+.brand{flex:1;line-height:1.15}
+.brand small{display:block;color:var(--mut);font-size:13px}
+.chip{display:flex;align-items:center;gap:8px;border:2px solid var(--line);padding:4px 10px;min-height:44px;background:var(--bg);cursor:pointer}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.chip.on .dot{background:var(--ok)}.chip.busy .dot{background:var(--warn)}.chip.sim .dot{background:var(--red)}
+.chip b{font-stretch:112%;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.tabs{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--bg);border-top:3px solid var(--ink);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.tabs button{border:0;min-height:62px;font-size:14px;font-weight:700;color:var(--mut)}
+nav.tabs button[aria-current=page]{color:var(--ink);box-shadow:inset 0 4px 0 var(--red)}
+main{padding:16px 0 24px}
+.lead{color:var(--mut);margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0}
+.stats div{padding:8px 4px}.stats b{display:block;font-size:26px;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;border:2px solid var(--ink)}
+.seg button{border:0;flex:1;min-width:0;padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.group{margin:18px 0 6px;font-size:13px;font-weight:800;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:4px}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:12px 0;background:none;font-weight:400;min-height:0}
+.card .id{font-stretch:112%;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.card .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+.card .m{grid-column:2;font-size:13px;color:var(--mut);display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;font-size:12px;font-weight:800;padding:1px 6px;border:1.5px solid currentColor;white-space:nowrap}
+.b-open{color:var(--mut)}.b-partial{color:var(--warn)}.b-done{color:var(--ok)}.b-conf{color:var(--red)}
+.box{border:1.5px solid var(--line);padding:12px;margin:12px 0}
+.box.red{border-color:var(--red)}
+.why{white-space:pre-wrap}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px}
+.mrow{border:2px solid var(--line);padding:10px;margin:10px 0;position:relative}
+.mrow.armed{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.mrow .lab{font-weight:700}
+.mrow .sub{font-size:13px;color:var(--mut)}
+.mval{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-top:8px}
+.mval input{font-size:24px;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;min-height:52px}
+.mval .u{font-weight:700;min-width:2em}
+.mmeta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 6.5em auto;gap:6px;margin-top:6px}
+.mmeta input{min-height:40px;font-size:14px;text-align:right}
+.mmeta input.miss{border-color:var(--warn)}
+.mmeta select,.mmeta button{min-height:40px;font-size:14px}
+.waiting{position:absolute;top:-11px;right:8px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:1px 8px}
+.delta{font-size:13px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:8px}
+.photos button{padding:0;border:0;aspect-ratio:1;overflow:hidden;background:var(--soft);min-height:0}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos button{position:relative}.photos .tag{position:absolute;left:0;right:0;bottom:0;font-size:11px;line-height:1.3;background:rgba(0,0,0,.62);color:#fff;padding:2px 4px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam{position:relative;margin:10px 0;background:#000;aspect-ratio:16/9;overflow:hidden}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .camst{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;font-size:13px;color:#fff;background:rgba(0,0,0,.55)}.cam .camst b{color:#7CFC8A}
+.phwrap{position:relative}.phwrap img{display:block;width:100%}.ring{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #7CFC8A;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.6);pointer-events:none}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:700;cursor:pointer}
+.filebtn.pri{background:var(--ink);color:var(--bg)}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.big{font-size:clamp(44px,14vw,84px);font-stretch:125%;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.log{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:8px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mut)}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;margin-top:12px;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0;margin:0}
+.warnbox{border-left:6px solid var(--red);background:var(--soft);padding:10px 12px;margin:12px 0}
+.list-plain{list-style:none;padding:0;margin:0}
+.list-plain li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.list-plain li .grow{flex:1;min-width:160px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.5);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sheet .in{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:16px;border-top:4px solid var(--red)}
+.sheet img{width:100%;height:auto;display:block;background:var(--soft)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:700;z-index:30;max-width:92vw;display:none}
+.toast.show{display:block}
+.navrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
+@media (prefers-reduced-motion:no-preference){.mrow.armed{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px rgb(228 0 43/.25)}}}
+@media (max-width:420px){.stats b{font-size:22px}.card{grid-template-columns:64px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Survey</h1><small id="hdrObj">No package selected</small></div>
+  <div class="chip" id="chip" role="button" tabindex="0" aria-label="Meter"><span class="dot"></span><b id="chipVal">–</b></div>
+</div></header>
+<main><div class="wrap" id="view"></div></main>
+<nav class="tabs" aria-label="Tabs">
+  <button data-tab="list">Checklist</button>
+  <button data-tab="meter">Meter</button>
+  <button data-tab="pkgs">Packages</button>
+  <button data-tab="export">Export</button>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<!--PACKAGES-->
+<script>
+{
+const APP_VERSION = '0.3.5';
+const BOSCH = { svc: '02a6c0d0-0451-4000-b000-fb3210111989', chr: '02a6c0d1-0451-4000-b000-fb3210111989', sync: [0xC0, 0x55, 0x02, 0x01, 0x00, 0x1A] };
+const METHODS = [['laser-ble','Laser (Bluetooth)'],['laser-manual','Laser, read off'],['tape','Tape measure'],['folding-rule','Folding rule'],['estimate','Estimate'],['other','Other']];
+const UNITS = ['m','mm','deg','pcs','text'];
+const UNIT_LABEL = { m:'m', mm:'mm', deg:'°', pcs:'pcs', text:'' };
+const STATE_LABEL = { open:'Open', partial:'Partial', done:'Done' };
+const REFS = [['rear','Rear edge'],['front','Front edge'],['tripod','Tripod thread'],['unknown','Unknown']];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowIso = () => new Date().toISOString();
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const isLen = u => u === 'm' || u === 'mm';
+/* a field waits for the laser only when it is a length and the package does not plan another method (e.g. tape) */
+const laserable = spec => isLen(spec.unit) && (!spec.method || spec.method === 'laser-ble');
+const METHOD_LABEL = Object.fromEntries(METHODS);
+const hex = u8 => Array.from(u8, b => b.toString(16).padStart(2, '0')).join(' ').toUpperCase();
+function fmtNum(v, unit) {
+  if (v === '' || v === null || v === undefined) return '';
+  if (typeof v !== 'number') return String(v);
+  const d = unit === 'm' ? 3 : unit === 'mm' ? 0 : unit === 'deg' ? 1 : unit === 'pcs' ? 0 : 3;
+  return v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: unit === 'm' ? 4 : d + 1, useGrouping: false });
+}
+function parseNum(s) {
+  const t = String(s).trim().replace(/\s/g, '').replace(',', '.');
+  if (t === '') return '';
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function ago(t) {
+  const s = Math.round((Date.now() - t) / 1000);
+  if (s < 60) return s + ' s ago';
+  if (s < 3600) return Math.round(s / 60) + ' min ago';
+  return Math.round(s / 3600) + ' h ago';
+}
+
+/* ---------- storage (IndexedDB with in-memory fallback) ---------- */
+const STORES = ['packages', 'results', 'photos', 'kv'];
+const DB = { db: null, mem: Object.fromEntries(STORES.map(n => [n, new Map()])) };
+function idbOpen() {
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open('survey', 1);
+      r.onupgradeneeded = () => STORES.forEach(n => r.result.createObjectStore(n));
+      r.onsuccess = () => { DB.db = r.result; res(true); };
+      r.onerror = () => res(false);
+      r.onblocked = () => res(false);
+    } catch (e) { res(false); }
+  });
+}
+function tx(store, mode, fn) {
+  return new Promise((res, rej) => {
+    try {
+      const t = DB.db.transaction(store, mode);
+      const r = fn(t.objectStore(store));
+      t.oncomplete = () => res(r ? r.result : undefined);
+      t.onerror = () => rej(t.error);
+    } catch (e) { rej(e); }
+  });
+}
+async function dbPut(store, key, val) { DB.mem[store].set(key, val); if (DB.db) { try { await tx(store, 'readwrite', s => s.put(val, key)); } catch (e) { warnStorage(e); } } }
+async function dbGet(store, key) { if (DB.db) { try { const v = await tx(store, 'readonly', s => s.get(key)); if (v !== undefined) return v; } catch (e) {} } return DB.mem[store].get(key); }
+async function dbDel(store, key) { DB.mem[store].delete(key); if (DB.db) { try { await tx(store, 'readwrite', s => s.delete(key)); } catch (e) {} } }
+async function dbKeys(store) { if (DB.db) { try { return await tx(store, 'readonly', s => s.getAllKeys()); } catch (e) {} } return [...DB.mem[store].keys()]; }
+let storageWarned = false;
+function warnStorage(e) { if (!storageWarned) { storageWarned = true; toast('Could not save on the phone – export often'); } }
+
+/* ---------- state ---------- */
+const S = {
+  builtin: {}, pkgs: {}, active: null, res: null,
+  tab: 'list', itemId: null, filter: 'open', q: '', armed: null,
+  last: null,
+  settings: { surveyor: '', meterRef: 'rear', photoMax: 2048, keepAlive: true, showHeartbeat: false, heightDefault: '', camOnReading: false, laserColor: 'green', camTune: true, camExposure: -1, camWB: 'fixed' },
+  meter: { state: 'off', dev: null, chr: null, want: false, sim: false, log: [], timer: null, bound: new WeakSet() },
+  thumbs: new Map(), downloads: null
+};
+
+function pkg() { return S.pkgs[S.active] || null; }
+function allItems() { const p = pkg(); if (!p) return []; return [...p.items, ...(S.res?.new_items || [])]; }
+function itemById(id) { return allItems().find(i => i.id === id); }
+function entry(id, create) {
+  if (!S.res) return null;
+  let e = S.res.entries[id];
+  if (!e && create) e = S.res.entries[id] = { state: null, note: '', locator: {}, measurements: [], photos: [], updated: nowIso() };
+  return e || null;
+}
+function stateOf(item) { const e = S.res?.entries[item.id]; return (e && e.state) || item.state || 'open'; }
+function locOf(item) { const e = S.res?.entries[item.id]; return Object.assign({}, item.locator || {}, e?.locator || {}); }
+async function saveRes() { if (!S.res) return; S.res.updated = nowIso(); await dbPut('results', S.res.package_id, S.res); }
+async function saveSettings() { await dbPut('kv', 'settings', S.settings); }
+
+function newResult(p) { return { package_id: p.package_id, package_version: p.version || '', entries: {}, new_items: [], created: nowIso(), updated: nowIso() }; }
+async function activate(id) {
+  if (!S.pkgs[id]) return;
+  S.active = id;
+  S.res = (await dbGet('results', id)) || newResult(S.pkgs[id]);
+  S.itemId = null; S.armed = null;
+  await dbPut('kv', 'active', id);
+  render();
+}
+
+/* ---------- views ---------- */
+const view = $('#view');
+function setTab(t) { S.tab = t; if (t !== 'item') { S.armed = null; camStop(); } render(); window.scrollTo(0, 0); }
+function render() {
+  const p = pkg();
+  $('#hdrObj').textContent = p ? p.object.name + ' · ' + p.package_id : 'No package selected';
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-current', (b.dataset.tab === S.tab || (S.tab === 'item' && b.dataset.tab === 'list')) ? 'page' : 'false'));
+  renderChip();
+  if (!p && S.tab !== 'pkgs' && S.tab !== 'meter') { S.tab = 'pkgs'; }
+  ({ list: renderList, item: renderItem, meter: renderMeter, pkgs: renderPkgs, export: renderExport })[S.tab]();
+}
+
+function renderChip() {
+  const c = $('#chip'), m = S.meter;
+  c.className = 'chip' + (m.state === 'on' ? ' on' : m.state === 'connecting' || m.state === 'reconnecting' ? ' busy' : m.sim ? ' sim' : '');
+  $('#chipVal').textContent = S.last ? fmtNum(S.last.m, 'm') + ' m' : (m.state === 'on' ? 'Ready' : m.sim ? 'Simulator' : 'Meter');
+  c.title = S.last ? ago(S.last.t) : '';
+}
+
+function counts() {
+  const items = allItems();
+  let open = 0, partial = 0, done = 0, meas = 0, photos = 0;
+  for (const i of items) {
+    const st = stateOf(i); if (st === 'done') done++; else if (st === 'partial') partial++; else open++;
+    const e = S.res?.entries[i.id]; if (e) { meas += e.measurements.filter(m => m.value !== '' && m.value !== null).length; photos += e.photos.length; }
+  }
+  return { open, partial, done, meas, photos, total: items.length };
+}
+
+function renderList() {
+  const p = pkg(); const c = counts();
+  const q = S.q.trim().toLowerCase();
+  let items = allItems().filter(i => {
+    const st = stateOf(i);
+    if (S.filter === 'open' && st === 'done') return false;
+    if (S.filter === 'done' && st !== 'done') return false;
+    if (q && !(i.id + ' ' + i.title + ' ' + (i.why || '') + ' ' + Object.values(locOf(i)).join(' ')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const g = p.group_by;
+  let html = `<h2>${esc(p.object.name)}</h2>
+  <p class="lead">Origin: <b>${esc(p.reference.origin.name)}</b>${p.reference.origin.description ? ' – ' + esc(p.reference.origin.description) : ''}</p>
+  <div class="stats"><div><b>${c.open}</b><span>open</span></div><div><b>${c.partial}</b><span>partial</span></div><div><b>${c.meas}</b><span>meas.</span></div><div><b>${c.photos}</b><span>photos</span></div></div>
+  <div class="row"><input id="q" type="search" placeholder="Search items" value="${esc(S.q)}" style="flex:1;min-width:160px" aria-label="Search">
+  <button class="pri" id="newItem">＋ New item</button></div>
+  <div class="seg" style="margin-top:8px">${[['open','Open'],['all','All'],['done','Done']].map(([k, l]) => `<button data-f="${k}" aria-pressed="${S.filter === k}">${l}</button>`).join('')}</div>`;
+  if (!items.length) html += `<p class="lead" style="margin-top:18px">No items here. Change the filter or create a new item.</p>`;
+  let lastGroup = null;
+  for (const i of items) {
+    if (g) { const gv = locOf(i)[g] || 'No ' + g; if (gv !== lastGroup) { html += `<div class="group">${esc(gv)}</div>`; lastGroup = gv; } }
+    const st = stateOf(i), e = S.res.entries[i.id], loc = locOf(i);
+    const nm = e ? e.measurements.filter(m => m.value !== '' && m.value !== null).length : 0, np = e ? e.photos.length : 0;
+    const planned = (i.measurements || []).length;
+    html += `<button class="card" data-item="${esc(i.id)}"><span class="id">${esc(i.id)}</span><span class="t">${esc(i.title)}</span>
+      <span class="m"><span class="badge b-${st}">${STATE_LABEL[st]}</span>${i.conflict ? `<span class="badge b-conf">${esc(i.conflict)}</span>` : ''}${i.new_item ? '<span class="badge b-conf">New</span>' : ''}
+      <span>${Object.entries(loc).filter(([k]) => k !== g).map(([, v]) => esc(v)).join(' · ')}</span>
+      <span>${planned ? `${nm}/${planned} meas.` : nm ? nm + ' meas.' : ''}${np ? ' · ' + np + (np === 1 ? ' photo' : ' photos') : ''}</span></span></button>`;
+  }
+  view.innerHTML = html;
+  $('#q').oninput = e => { S.q = e.target.value; const pos = e.target.selectionStart; renderList(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
+  view.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; renderList(); });
+  view.querySelectorAll('[data-item]').forEach(b => b.onclick = () => openItem(b.dataset.item));
+  $('#newItem').onclick = newItemSheet;
+}
+
+function openItem(id) {
+  S.itemId = id; S.tab = 'item'; S.armed = null;
+  autoArm();
+  render(); window.scrollTo(0, 0);
+}
+function rowsFor(item) {
+  const e = S.res.entries[item.id];
+  const ms = e ? e.measurements : [];
+  const rows = (item.measurements || []).map(spec => ({ spec, m: ms.find(x => x.key === spec.key) || null, planned: true }));
+  for (const m of ms) if (!rows.some(r => r.spec.key === m.key)) rows.push({ spec: { key: m.key, label: m.label, unit: m.unit, from: m.from, to: m.to }, m, planned: false });
+  return rows;
+}
+function hasVal(m) { return m && m.value !== '' && m.value !== null && m.value !== undefined; }
+function autoArm() {
+  if (!(S.meter.state === 'on' || S.meter.sim)) return;
+  const item = itemById(S.itemId); if (!item) return;
+  const r = rowsFor(item).find(r => laserable(r.spec) && !hasVal(r.m));
+  S.armed = r ? r.spec.key : null;
+}
+
+function renderItem() {
+  const item = itemById(S.itemId); const p = pkg();
+  if (!item) { setTab('list'); return; }
+  const e = S.res.entries[item.id] || { note: '', photos: [], measurements: [] };
+  const st = stateOf(item), loc = locOf(item);
+  const statuses = p.statuses || ['confirmed', 'extracted', 'assumed'];
+  const list = allItems(); const idx = list.findIndex(i => i.id === item.id);
+  const prev = list[idx - 1], next = list[idx + 1];
+  let html = `<button class="ghost" id="back">‹ Checklist</button>
+  <p class="note" style="margin:14px 0 2px">${esc(item.id)}${item.conflict ? ` · <span class="badge b-conf">${esc(item.conflict)}</span>` : ''}</p>
+  <h2>${esc(item.title)}</h2>`;
+  if (item.why) html += `<p class="why lead">${esc(item.why)}</p>`;
+  if (item.prior_answer) html += `<div class="box"><b>Previous answer</b><div class="why">${esc(item.prior_answer)}</div></div>`;
+  const lf = p.locator_fields || [];
+  if (lf.length) {
+    html += `<div class="kv">` + lf.map(f => `<div><label class="f" for="loc-${f.key}">${esc(f.label)}</label>` + (f.options
+      ? `<select id="loc-${f.key}" data-loc="${f.key}"><option value=""></option>${f.options.map(o => `<option${loc[f.key] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : `<input id="loc-${f.key}" data-loc="${f.key}" value="${esc(loc[f.key] || '')}">`) + `</div>`).join('') + `</div>`;
+  }
+  html += `<h3 style="margin-top:22px">Measurements</h3>
+  <label class="chk"><input type="checkbox" id="camTg" ${S.settings.camOnReading ? 'checked' : ''}> Photo with the phone camera on every reading</label>`;
+  if (S.settings.camOnReading) html += `<div id="camSlot"></div><div id="camCtl"></div>`;
+  const rows = rowsFor(item);
+  if (!rows.length) html += `<p class="note">No planned measurements. Add the ones you take.</p>`;
+  for (const r of rows) {
+    const s = r.spec, m = r.m, k = s.key, armed = S.armed === k;
+    const v = m ? fmtNum(m.value, s.unit) : '';
+    let delta = '';
+    if (m && typeof m.value === 'number' && typeof s.model_value === 'number') {
+      const d = m.value - s.model_value; const dmm = s.unit === 'm' ? d * 1000 : d;
+      delta = `<div class="delta" style="color:${Math.abs(dmm) > (p.tolerance_mm ?? 50) ? 'var(--red)' : 'var(--ok)'}">Deviation from model: ${dmm > 0 ? '+' : ''}${fmtNum(Math.round(dmm), 'mm')} mm${Math.abs(dmm) > (p.tolerance_mm ?? 50) ? ' (outside tolerance ±' + (p.tolerance_mm ?? 50) + ' mm)' : ''}</div>`;
+    }
+    html += `<div class="mrow${armed ? ' armed' : ''}" data-row="${esc(k)}">${armed ? '<span class="waiting">Waiting for laser</span>' : ''}
+      <div class="lab">${esc(s.label)}</div>
+      ${s.from || s.to ? `<div class="sub">${esc(s.from || '?')} → ${esc(s.to || '?')}</div>` : ''}
+      ${s.method && s.method !== 'laser-ble' ? `<div class="sub">${esc(METHOD_LABEL[s.method] || s.method)} – type the value</div>` : ''}
+      ${typeof s.height_m === 'number' ? `<div class="sub">Measure at ${esc(fmtNum(s.height_m, 'm'))} m height</div>` : ''}
+      ${s.model_value !== undefined && s.model_value !== null ? `<div class="sub">Model: ${esc(fmtNum(s.model_value, s.unit))} ${UNIT_LABEL[s.unit]}${s.model_status ? ' (' + esc(s.model_status) + ')' : ''}${s.model_source ? ' · ' + esc(s.model_source) : ''}</div>` : ''}
+      <div class="mval"><input data-val="${esc(k)}" ${s.unit === 'text' ? '' : 'inputmode="decimal"'} value="${esc(v)}" aria-label="${esc(s.label)}" autocomplete="off">
+        <span class="u">${UNIT_LABEL[s.unit]}</span>
+        ${laserable(s) ? `<button class="ghost" data-last="${esc(k)}" title="Use latest laser reading" ${S.last ? '' : 'disabled'}>⤓</button>` : '<span></span>'}</div>
+      ${delta}
+      ${m ? `<div class="mmeta"><select data-meth="${esc(k)}" aria-label="Method">${METHODS.map(([mk, ml]) => `<option value="${mk}"${m.method === mk ? ' selected' : ''}>${ml}</option>`).join('')}</select>
+        <select data-stat="${esc(k)}" aria-label="Status">${statuses.map(x => `<option${m.status === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
+        <input data-h="${esc(k)}" inputmode="decimal" placeholder="height m" title="Measuring height above floor/deck (m)" aria-label="Measuring height in metres" class="${m.height_m === undefined || m.height_m === '' ? 'miss' : ''}" value="${m.height_m === undefined ? '' : esc(fmtNum(m.height_m, 'm'))}">
+        <button class="ghost" data-clr="${esc(k)}" title="${r.planned ? 'Clear value' : 'Delete measurement'}">✕</button></div>
+        <div class="sub">${m.height_m !== undefined && m.height_m !== '' ? 'measured ' + esc(fmtNum(m.height_m, 'm')) + ' m above floor/deck · ' : ''}${m.taken ? new Date(m.taken).toLocaleString('en-GB') : ''}${m.method === 'laser-ble' && m.meter_reference ? ' · meter from ' + esc(m.meter_reference) : ''}</div>` : ''}
+    </div>`;
+  }
+  html += `<button class="ghost" id="addM">＋ Add measurement</button>`;
+  if (S.meter.sim) html += ` <button class="red" id="simBtn">Simulate laser</button>`;
+  const want = item.photos_wanted || 0;
+  html += `<h3 style="margin-top:22px">Photos ${want ? `<span class="note">(${e.photos.length}/${want})</span>` : ''}</h3>
+  <div class="row" style="margin-top:6px"><label class="filebtn pri">Take photo<input type="file" accept="image/*" capture="environment" id="camIn"></label>
+  <label class="filebtn">From gallery<input type="file" accept="image/*" multiple id="galIn"></label></div>
+  <div class="photos" id="ph">${e.photos.map(ph => `<button data-ph="${esc(ph.id)}" aria-label="Photo"><img alt="${esc(ph.caption || 'Photo')}" data-src="${esc(ph.id)}">${ph.source === 'reading' ? `<span class="tag">${ph.spot ? '◎ ' : ''}${esc(ph.caption || '')}</span>` : ''}</button>`).join('')}</div>
+  <h3 style="margin-top:22px">Note</h3>
+  <textarea id="note" placeholder="What did you see? Use the microphone on the keyboard to dictate.">${esc(e.note || '')}</textarea>
+  <h3 style="margin-top:22px">Item status</h3>
+  <div class="seg" style="margin-top:6px">${['open', 'partial', 'done'].map(k => `<button data-st="${k}" aria-pressed="${st === k}">${STATE_LABEL[k]}</button>`).join('')}</div>
+  <div class="navrow"><button class="ghost" id="prev" ${prev ? '' : 'disabled'}>‹ ${prev ? esc(prev.id) : ''}</button><button class="ghost" id="next" ${next ? '' : 'disabled'}>${next ? esc(next.id) : ''} ›</button></div>`;
+  view.innerHTML = html;
+  loadThumbs();
+  camMount();
+  $('#camTg').onchange = async ev => { S.settings.camOnReading = ev.target.checked; await saveSettings(); if (!ev.target.checked) camStop(); CAM.err = ''; renderItem(); };
+  $('#back').onclick = () => setTab('list');
+  $('#prev').onclick = () => prev && openItem(prev.id);
+  $('#next').onclick = () => next && openItem(next.id);
+  view.querySelectorAll('[data-loc]').forEach(el => el.onchange = async () => { const en = entry(item.id, true); en.locator[el.dataset.loc] = el.value; en.updated = nowIso(); await saveRes(); });
+  view.querySelectorAll('[data-val]').forEach(el => {
+    el.onfocus = () => { const r = rows.find(x => x.spec.key === el.dataset.val); if (r && laserable(r.spec) && S.armed !== r.spec.key) { S.armed = r.spec.key; markArmed(); } };
+    el.onchange = async () => {
+      const r = rows.find(x => x.spec.key === el.dataset.val); const unit = r.spec.unit;
+      let v = unit === 'text' ? el.value.trim() : parseNum(el.value);
+      if (v === null) { toast('Not a number'); el.value = r.m ? fmtNum(r.m.value, unit) : ''; return; }
+      await setMeas(item, r.spec, { value: v, method: r.m?.method === 'laser-ble' && r.m.value === v ? 'laser-ble' : (r.spec.method && r.spec.method !== 'laser-ble' ? r.spec.method : (unit === 'text' || unit === 'pcs' ? 'other' : 'laser-manual')), raw: undefined });
+      renderItem();
+    };
+  });
+  view.querySelectorAll('[data-last]').forEach(b => b.onclick = async () => { if (!S.last) return; const r = rows.find(x => x.spec.key === b.dataset.last); await applyReading(item, r.spec, S.last); renderItem(); });
+  view.querySelectorAll('[data-meth]').forEach(el => el.onchange = async () => { const m = entry(item.id).measurements.find(x => x.key === el.dataset.meth); m.method = el.value; await saveRes(); });
+  view.querySelectorAll('[data-stat]').forEach(el => el.onchange = async () => { const m = entry(item.id).measurements.find(x => x.key === el.dataset.stat); m.status = el.value; await saveRes(); });
+  view.querySelectorAll('[data-h]').forEach(el => el.onchange = async () => {
+    const m = entry(item.id).measurements.find(x => x.key === el.dataset.h); const v = parseNum(el.value);
+    if (v === null) { toast('Height must be a number in metres'); return; }
+    if (v === '') delete m.height_m; else m.height_m = v;
+    await saveRes(); renderItem();
+  });
+  view.querySelectorAll('[data-clr]').forEach(b => b.onclick = async () => { const en = entry(item.id); en.measurements = en.measurements.filter(x => x.key !== b.dataset.clr); en.updated = nowIso(); await saveRes(); renderItem(); });
+  view.querySelectorAll('[data-st]').forEach(b => b.onclick = async () => { const en = entry(item.id, true); en.state = b.dataset.st; en.updated = nowIso(); await saveRes(); renderItem(); });
+  $('#note').onchange = async ev => { const en = entry(item.id, true); en.note = ev.target.value; en.updated = nowIso(); await saveRes(); };
+  $('#addM').onclick = () => addMeasSheet(item);
+  if ($('#simBtn')) $('#simBtn').onclick = simulate;
+  $('#camIn').onchange = ev => addPhotos(item, ev.target.files);
+  $('#galIn').onchange = ev => addPhotos(item, ev.target.files);
+  view.querySelectorAll('[data-ph]').forEach(b => b.onclick = () => photoSheet(item, b.dataset.ph));
+}
+function markArmed() {
+  view.querySelectorAll('.mrow').forEach(r => { const on = r.dataset.row === S.armed; r.classList.toggle('armed', on); const w = r.querySelector('.waiting'); if (on && !w) r.insertAdjacentHTML('afterbegin', '<span class="waiting">Waiting for laser</span>'); if (!on && w) w.remove(); });
+}
+
+async function setMeas(item, spec, patch) {
+  const en = entry(item.id, true);
+  let m = en.measurements.find(x => x.key === spec.key);
+  if (!m) {
+    m = { key: spec.key, label: spec.label, unit: spec.unit, value: '', method: spec.method && spec.method !== 'laser-ble' ? spec.method : 'laser-manual', status: pkg().default_status || 'confirmed', taken: nowIso() };
+    if (spec.from) m.from = spec.from; if (spec.to) m.to = spec.to;
+    const hd = typeof spec.height_m === 'number' ? spec.height_m : parseNum(S.settings.heightDefault ?? '');
+    if (typeof hd === 'number') m.height_m = hd;
+    en.measurements.push(m);
+  }
+  if ('value' in patch && patch.value !== m.value) { m.taken = nowIso(); delete m.photo_id; }
+  for (const [k, v] of Object.entries(patch)) { if (v === undefined) delete m[k]; else m[k] = v; }
+  if (m.value === '') en.measurements = en.measurements.filter(x => x !== m);
+  if (!en.state && en.measurements.length) en.state = 'partial';
+  en.updated = nowIso();
+  await saveRes();
+}
+async function applyReading(item, spec, rd) {
+  const v = spec.unit === 'mm' ? Math.round(rd.m * 10000) / 10 : Math.round(rd.m * 10000) / 10000;
+  await setMeas(item, spec, { value: v, method: rd.sim ? 'other' : 'laser-ble', raw: rd.raw, meter_reference: S.settings.meterRef, note: rd.sim ? 'Simulated reading' : undefined });
+}
+
+/* ---------- incoming laser data ---------- */
+async function onReading(rd) {
+  S.last = rd; renderChip();
+  try { navigator.vibrate && navigator.vibrate(40); } catch (e) {}
+  if (S.tab === 'item' && S.armed) {
+    const item = itemById(S.itemId); const rows = rowsFor(item);
+    const r = rows.find(x => x.spec.key === S.armed);
+    if (r) {
+      const shot = CAM.stream ? await camCapture() : null;
+      await applyReading(item, r.spec, rd);
+      if (shot) await addShot(item, r.spec, rd, shot);
+      const i = rows.indexOf(r);
+      const nx = rows.slice(i + 1).concat(rows.slice(0, i)).find(x => laserable(x.spec) && !hasVal(x.m) && x.spec.key !== r.spec.key);
+      S.armed = nx ? nx.spec.key : null;
+      const y = window.scrollY; renderItem(); window.scrollTo(0, y);
+      const el = view.querySelector('.mrow.armed'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      toast(`${fmtNum(rd.m, 'm')} m → ${r.spec.label}`);
+      return;
+    }
+  }
+  if (S.tab === 'meter') renderMeter();
+  else toast(`${fmtNum(rd.m, 'm')} m – choose a measurement and tap ⤓`);
+}
+
+function parseBosch(u8) {
+  if (u8.length >= 11 && u8[0] === 0xC0 && u8[1] === 0x55 && u8[2] === 0x10 && u8[3] === 0x06) {
+    const m = new DataView(u8.buffer, u8.byteOffset, u8.byteLength).getFloat32(7, true);
+    if (Number.isFinite(m) && m > 0 && m < 300) return { m };
+  }
+  return null;
+}
+function logLine(s) { S.meter.log.unshift(new Date().toLocaleTimeString('en-GB') + '  ' + s); S.meter.log.length = Math.min(S.meter.log.length, 80); if (S.tab === 'meter') { const l = $('#log'); if (l) l.textContent = S.meter.log.join('\n'); } }
+function onFrame(u8, sim) {
+  const isHeartbeat = u8.length === 4 && u8[0] === 0xC0 && u8[1] === 0x11;
+  if (!isHeartbeat || S.settings.showHeartbeat) logLine((sim ? 'SIM ' : 'RX  ') + hex(u8));
+  const p = parseBosch(u8);
+  if (p) onReading({ m: p.m, raw: hex(u8), t: Date.now(), sim: !!sim });
+}
+function simulate() {
+  const m = Math.round((0.3 + Math.random() * 7.7) * 10000) / 10000;
+  const u8 = new Uint8Array(16); u8.set([0xC0, 0x55, 0x10, 0x06]);
+  new DataView(u8.buffer).setFloat32(7, m, true);
+  onFrame(u8, true);
+}
+
+/* ---------- Bluetooth (Bosch GLM 50-27 C/CG and related) ---------- */
+function btProblem() {
+  if (!('bluetooth' in navigator)) return 'This browser has no Web Bluetooth. Use Chrome on Android.';
+  let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) return 'The page is running inside another page (e.g. the preview on claude.ai), where Bluetooth is blocked. Open the app from its own address in Chrome.';
+  if (!window.isSecureContext) return 'Bluetooth requires an https address.';
+  return '';
+}
+function setMeter(st) { S.meter.state = st; renderChip(); if (S.tab === 'meter') renderMeter(); }
+async function connectMeter(all) {
+  const prob = btProblem(); if (prob) { toast(prob); return; }
+  try {
+    const opts = all ? { acceptAllDevices: true, optionalServices: [BOSCH.svc] } : { filters: [{ services: [BOSCH.svc] }], optionalServices: [BOSCH.svc] };
+    const dev = await navigator.bluetooth.requestDevice(opts);
+    S.meter.dev = dev; S.meter.want = true;
+    dev.addEventListener('gattserverdisconnected', onDisconnected);
+    await gattSetup();
+  } catch (e) { logLine('Error: ' + e.message); if (S.meter.state !== 'on') setMeter('off'); if (e.name !== 'NotFoundError') toast('Connection failed: ' + e.message); }
+}
+async function gattSetup() {
+  setMeter('connecting');
+  const srv = await S.meter.dev.gatt.connect();
+  logLine('Connected to ' + (S.meter.dev.name || 'unnamed device'));
+  const svc = await srv.getPrimaryService(BOSCH.svc);
+  const chr = await svc.getCharacteristic(BOSCH.chr);
+  S.meter.chr = chr;
+  if (!S.meter.bound.has(chr)) {
+    S.meter.bound.add(chr);
+    chr.addEventListener('characteristicvaluechanged', ev => { const dv = ev.target.value; onFrame(new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength).slice()); });
+  }
+  await chr.startNotifications();
+  await sendSync();
+  setMeter('on');
+  startKeepAlive();
+  if (S.tab === 'item') { autoArm(); renderItem(); }
+}
+async function sendSync() {
+  const chr = S.meter.chr; if (!chr) return;
+  const data = new Uint8Array(BOSCH.sync);
+  try {
+    if (chr.properties.write && chr.writeValueWithResponse) await chr.writeValueWithResponse(data);
+    else if (chr.writeValueWithoutResponse) await chr.writeValueWithoutResponse(data);
+    else await chr.writeValue(data);
+    logLine('TX  ' + hex(data));
+  } catch (e) { logLine('Could not send sync: ' + e.message); }
+}
+function startKeepAlive() {
+  clearInterval(S.meter.timer);
+  if (S.settings.keepAlive) S.meter.timer = setInterval(() => { if (S.meter.state === 'on') sendSync(); }, 240000);
+}
+async function onDisconnected() {
+  clearInterval(S.meter.timer);
+  logLine('Connection lost');
+  if (!S.meter.want) { setMeter('off'); return; }
+  setMeter('reconnecting');
+  for (const wait of [1000, 3000, 6000]) {
+    await new Promise(r => setTimeout(r, wait));
+    if (!S.meter.want) break;
+    try { await gattSetup(); toast('Meter reconnected'); return; } catch (e) { logLine('Reconnect failed: ' + e.message); }
+  }
+  setMeter('off'); toast('Meter not connected');
+}
+function disconnectMeter() { S.meter.want = false; clearInterval(S.meter.timer); try { S.meter.dev?.gatt?.disconnect(); } catch (e) {} setMeter('off'); }
+
+function renderMeter() {
+  const m = S.meter, prob = btProblem();
+  const stTxt = { off: 'Not connected', connecting: 'Connecting …', reconnecting: 'Reconnecting …', on: 'Connected' }[m.state];
+  view.innerHTML = `<h2>Laser distance meter</h2>
+  <p class="lead">${esc(stTxt)}${m.dev ? ' · ' + esc(m.dev.name || 'Bosch GLM') : ''}</p>
+  <div class="box" style="text-align:center"><div class="big">${S.last ? esc(fmtNum(S.last.m, 'm')) : '–'}</div><div class="note">${S.last ? 'm · ' + ago(S.last.t) + (S.last.sim ? ' · simulated' : '') : 'Latest reading shows here'}</div></div>
+  ${prob ? `<div class="warnbox">${esc(prob)}</div>` : ''}
+  <div class="row">${m.state === 'off' ? `<button class="pri" id="con" ${prob ? 'disabled' : ''}>Connect meter</button><button class="ghost" id="conAll" ${prob ? 'disabled' : ''}>Show all devices</button>` : `<button id="dis">Disconnect</button><button class="ghost" id="sync">Resend sync</button>`}</div>
+  <p class="note">Turn on Bluetooth on the meter (the key with the Bluetooth symbol), then tap Connect meter. The meter does not advertise a name; if it is not found, try "Show all devices". It can only hold one connection at a time, so close Bosch's own app first.</p>
+  <h3 style="margin-top:20px">Settings</h3>
+  <label class="f" for="hdef">Measuring height above floor/deck for new measurements (m)</label>
+  <input id="hdef" inputmode="decimal" placeholder="e.g. 0.10" value="${esc(S.settings.heightDefault === '' || S.settings.heightDefault === undefined ? '' : fmtNum(Number(S.settings.heightDefault), 'm'))}">
+  <p class="note">Used when the package gives no height. Can be changed for each measurement. Empty = height not recorded (shown with a yellow border).</p>
+  <h3 style="margin-top:20px">Photo on reading</h3>
+  <label class="chk"><input type="checkbox" id="camOn" ${S.settings.camOnReading ? 'checked' : ''}> Take a photo with the phone camera when a reading arrives</label>
+  <label class="f" for="lcol">Laser colour (used to find the dot in the image)</label>
+  <select id="lcol"><option value="green"${S.settings.laserColor !== 'red' ? ' selected' : ''}>Green (GLM 50-27 CG)</option><option value="red"${S.settings.laserColor === 'red' ? ' selected' : ''}>Red</option></select>
+  <p class="note">Hold the phone and the meter together so the camera sees what the laser hits, and hold still until the reading arrives. The meter switches the laser off as it measures; the app compares the pictures from just before and at the reading to find the dot. The photo is saved even when the dot is not found.</p>
+  <label class="chk"><input type="checkbox" id="ctune" ${S.settings.camTune !== false ? 'checked' : ''}> Set up the camera for the laser dot (nothing to adjust while measuring)</label>
+  <div class="kv"><div><label class="f" for="cexp">Darker picture in normal light</label><select id="cexp">${[0, -0.5, -1, -1.5, -2].map(v => `<option value="${v}"${Number(S.settings.camExposure) === v ? ' selected' : ''}>${v === 0 ? 'Normal (0 EV)' : fmtNum(v, 'deg') + ' EV'}</option>`).join('')}</select></div>
+  <div><label class="f" for="cwb">Colour (white balance)</label><select id="cwb"><option value="fixed"${S.settings.camWB !== 'auto' ? ' selected' : ''}>Fixed daylight 5000 K</option><option value="auto"${S.settings.camWB === 'auto' ? ' selected' : ''}>Automatic</option></select></div></div>
+  <p class="note">A darker picture keeps the dot from being blown out to white near lamps and in daylight. In a dark room the app goes back to normal brightness by itself, so the photo still shows the surroundings. Fixed white balance keeps the colours steady while the app compares pictures; under warm lamps the photos look warm. Pictures in a dark room are grainy and can be blurred if the phone moves – hold still until the reading arrives.</p>
+  <p class="note">Camera controls on this phone: ${esc(S.camCaps || 'not known yet – open an item with the camera on')}</p>
+  <label class="f" for="ref">Meter reference edge (as set on the meter)</label>
+  <select id="ref">${REFS.map(([k, l]) => `<option value="${k}"${S.settings.meterRef === k ? ' selected' : ''}>${l}</option>`).join('')}</select>
+  <label class="chk"><input type="checkbox" id="ka" ${S.settings.keepAlive ? 'checked' : ''}> Keep the meter awake (sends sync every 4 minutes)</label>
+  <label class="chk"><input type="checkbox" id="sim" ${m.sim ? 'checked' : ''}> Simulator (practise without a meter)</label>
+  ${m.sim ? `<div class="row" style="margin-top:8px"><button class="red" id="simBtn">Simulate reading</button></div>` : ''}
+  <label class="chk"><input type="checkbox" id="hb" ${S.settings.showHeartbeat ? 'checked' : ''}> Show heartbeats in the log</label>
+  <h3 style="margin-top:20px">Log</h3>
+  <div class="log" id="log">${esc(m.log.join('\n')) || 'Empty'}</div>
+  <p class="note">The log shows the raw data from the meter. It is used for troubleshooting and for decoding more fields later (e.g. tilt).</p>`;
+  if ($('#con')) $('#con').onclick = () => connectMeter(false);
+  if ($('#conAll')) $('#conAll').onclick = () => connectMeter(true);
+  if ($('#dis')) $('#dis').onclick = disconnectMeter;
+  if ($('#sync')) $('#sync').onclick = sendSync;
+  if ($('#simBtn')) $('#simBtn').onclick = simulate;
+  $('#ref').onchange = e => { S.settings.meterRef = e.target.value; saveSettings(); };
+  $('#hdef').onchange = e => { const v = parseNum(e.target.value); if (v === null) { toast('Enter the height in metres, e.g. 0.10'); return; } S.settings.heightDefault = v; saveSettings(); };
+  $('#camOn').onchange = e => { S.settings.camOnReading = e.target.checked; saveSettings(); };
+  $('#lcol').onchange = e => { S.settings.laserColor = e.target.value; saveSettings(); };
+  $('#ctune').onchange = async e => { S.settings.camTune = e.target.checked; await saveSettings(); applyTuning(); };
+  $('#cexp').onchange = async e => { S.settings.camExposure = Number(e.target.value); await saveSettings(); applyTuning(); };
+  $('#cwb').onchange = async e => { S.settings.camWB = e.target.value; await saveSettings(); applyTuning(); };
+  $('#ka').onchange = e => { S.settings.keepAlive = e.target.checked; saveSettings(); startKeepAlive(); };
+  $('#sim').onchange = e => { S.meter.sim = e.target.checked; dbPut('kv', 'sim', S.meter.sim); renderMeter(); renderChip(); };
+  $('#hb').onchange = e => { S.settings.showHeartbeat = e.target.checked; saveSettings(); };
+}
+
+/* ---------- photo on reading (phone camera) ---------- */
+const CAM = { stream: null, box: null, video: null, ov: null, small: null, timer: null, buf: [], err: '', starting: null, dot: null, ring: [], track: null, caps: null };
+function camWanted() { return !!S.settings.camOnReading && S.tab === 'item'; }
+/* ---- laser dot finder (v0.3.4) ----
+   Analysis runs on a 640 px wide copy of the frame, so a dot of a few pixels survives.
+   1. Colour: a small spot that is brighter than its surroundings and greener (or redder) than they are.
+      Under warm room light the dot's core is blown out to white and only slightly green, so the test is
+      relative to the local background, not absolute.
+   2. Change: the meter switches the laser off as it measures. Comparing a frame from just before the reading
+      with the frame at the reading (aligned for hand movement), the dot is the small spot that suddenly got
+      darker and lost its green. Lamps, paint and reflections are in both frames and cancel out. */
+const AW = 640;
+function chroma(r, g, b, red) { return red ? r - Math.max(g, b) : g - Math.max(r, b); }
+function boxMean(src, w, h, R) {
+  const W1 = w + 1, I = new Float64Array(W1 * (h + 1));
+  for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += src[y * w + x]; I[(y + 1) * W1 + x + 1] = I[y * W1 + x + 1] + row; } }
+  const out = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) { const y0 = Math.max(0, y - R), y1 = Math.min(h, y + R + 1);
+    for (let x = 0; x < w; x++) { const x0 = Math.max(0, x - R), x1 = Math.min(w, x + R + 1);
+      out[y * w + x] = (I[y1 * W1 + x1] - I[y0 * W1 + x1] - I[y1 * W1 + x0] + I[y0 * W1 + x0]) / ((y1 - y0) * (x1 - x0)); } }
+  return out;
+}
+/* peak of a score map, accepted only if it is a small compact spot (not an edge or a large area) */
+function compactPeak(sc, w, h, R, minScore) {
+  let best = 0, bi = -1; for (let i = 0; i < sc.length; i++) if (sc[i] > best) { best = sc[i]; bi = i; }
+  if (best < minScore) return null;
+  const bx = bi % w, by = (bi / w) | 0, lim = best * 0.5;
+  let sx = 0, sy = 0, sw = 0, inside = 0, outside = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const v = sc[y * w + x]; if (v < lim) continue;
+    if (Math.abs(x - bx) <= R && Math.abs(y - by) <= R) { sx += x * v; sy += y * v; sw += v; inside++; } else outside++;
+  }
+  if (outside > inside * 2 + 4) return null;
+  return { x: Math.round((sx / sw + 0.5) / w * 10000) / 10000, y: Math.round((sy / sw + 0.5) / h * 10000) / 10000, score: Math.round(Math.min(best, 255)) };
+}
+function findLaserSpot(d, w, h, color) {
+  const red = color === 'red', n = w * h, L = new Float32Array(n), C = new Float32Array(n);
+  for (let i = 0, p = 0; i < n; i++, p += 4) { const r = d[p], g = d[p + 1], b = d[p + 2]; L[i] = (r + g + b) / 3; C[i] = chroma(r, g, b, red); }
+  const R = Math.max(4, Math.round(w / 80)), mL = boxMean(L, w, h, R), mC = boxMean(C, w, h, R), sc = new Float32Array(n);
+  // grain level: median deviation from the local mean (dark rooms give grainy pictures)
+  const hist = new Uint32Array(256); let cnt = 0;
+  for (let i = 0; i < n; i += 7) { hist[Math.min(255, Math.round(Math.abs(L[i] - mL[i])))]++; cnt++; }
+  let acc = 0, grain = 0; for (; grain < 255; grain++) { acc += hist[grain]; if (acc >= cnt / 2) break; }
+  const minEx = 3 * grain;
+  for (let i = 0; i < n; i++) {
+    const ex = L[i] - mL[i], cs = C[i] - mC[i];
+    if (C[i] >= 2 && cs > 3 && ex >= minEx) sc[i] = (Math.max(0, ex) + C[i]) * Math.min(cs, 40) / 12;
+  }
+  return compactPeak(sc, w, h, Math.max(6, Math.round(w / 40)), 40);
+}
+/* hand movement between two frames: the shift (dx, dy) that best lines them up */
+function alignShift(A, B, w, h) {
+  const gw = w >> 1, gh = h >> 1, ga = new Float32Array(gw * gh), gb = new Float32Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) { const p = ((y * 2) * w + x * 2) * 4, q = y * gw + x; ga[q] = A[p] + A[p + 1] + A[p + 2]; gb[q] = B[p] + B[p + 1] + B[p + 2]; }
+  const S = 10, m = S + 2; let best = Infinity, bdx = 0, bdy = 0;
+  for (let dy = -S; dy <= S; dy++) for (let dx = -S; dx <= S; dx++) {
+    let sad = 0;
+    for (let y = m; y < gh - m; y += 2) for (let x = m; x < gw - m; x += 2) sad += Math.abs(ga[y * gw + x] - gb[(y + dy) * gw + x + dx]);
+    if (sad < best) { best = sad; bdx = dx; bdy = dy; }
+  }
+  const fx = bdx * 2, fy = bdy * 2, M = 2 * m + 2; let rx = fx, ry = fy; best = Infinity;
+  for (let dy = fy - 1; dy <= fy + 1; dy++) for (let dx = fx - 1; dx <= fx + 1; dx++) {
+    let sad = 0;
+    for (let y = M; y < h - M; y += 3) for (let x = M; x < w - M; x += 3) { const p = (y * w + x) * 4, q = ((y + dy) * w + x + dx) * 4; sad += Math.abs(A[p] + A[p + 1] + A[p + 2] - B[q] - B[q + 1] - B[q + 2]); }
+    if (sad < best) { best = sad; rx = dx; ry = dy; }
+  }
+  return [rx, ry];
+}
+/* before: frame with the laser on; after: frame at the reading (laser off). Same size. */
+function findDotByChange(before, after, w, h, color) {
+  const red = color === 'red', [dx, dy] = alignShift(before, after, w, h), sc = new Float32Array(w * h), M = 24;
+  const lum = (A, i) => (A[i] + A[i + 1] + A[i + 2]) / 3;
+  // overall brightness change between the frames (the camera may adjust itself), and the noise level
+  let sb = 0, sa = 0;
+  for (let y = M; y < h - M; y += 4) for (let x = M; x < w - M; x += 4) { sb += lum(before, (y * w + x) * 4); sa += lum(after, ((y + dy) * w + x + dx) * 4); }
+  const k = sa > 0 ? Math.min(2, Math.max(0.5, sb / sa)) : 1, hist = new Uint32Array(256); let n = 0;
+  for (let y = M; y < h - M; y += 4) for (let x = M; x < w - M; x += 4) { hist[Math.min(255, Math.round(Math.abs(lum(before, (y * w + x) * 4) - k * lum(after, ((y + dy) * w + x + dx) * 4))))]++; n++; }
+  let acc = 0, noise = 0; for (; noise < 255; noise++) { acc += hist[noise]; if (acc >= n / 2) break; }
+  const minDrop = Math.max(20, 5 * noise), minScore = Math.max(60, 8 * noise);
+  for (let y = M; y < h - M; y++) for (let x = M; x < w - M; x++) {
+    const p = (y * w + x) * 4, q = ((y + dy) * w + x + dx) * 4;
+    const lb = lum(before, p), la = k * lum(after, q);
+    const cb = chroma(before[p], before[p + 1], before[p + 2], red), ca = k * chroma(after[q], after[q + 1], after[q + 2], red);
+    const drop = lb - la, dc = cb - ca;
+    if (drop > minDrop && cb >= 1 && dc > 2) sc[y * w + x] = drop + 3 * dc;
+  }
+  const s = compactPeak(sc, w, h, Math.max(6, Math.round(w / 40)), minScore);
+  if (s) { s.dx = dx; s.dy = dy; }
+  return s;
+}
+function analysisFrame(src, W, H) {
+  const w = Math.min(AW, W), h = Math.max(1, Math.round(w * H / W));
+  const c = CAM.small || (CAM.small = document.createElement('canvas'));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, w, h);
+  return { data: g.getImageData(0, 0, w, h).data, w, h };
+}
+function spotIn(src, W, H) { const a = analysisFrame(src, W, H); return { spot: findLaserSpot(a.data, a.w, a.h, S.settings.laserColor), w: a.w, h: a.h, a }; }
+async function camStart() {
+  if (CAM.stream) return true;
+  if (CAM.starting) return CAM.starting;
+  CAM.starting = (async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { CAM.err = 'The camera cannot be used in this browser. Use Chrome on the phone and the app\'s own address (https).'; return false; }
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+      if (!camWanted()) { st.getTracks().forEach(t => t.stop()); return false; }
+      if (!CAM.box) {
+        CAM.box = document.createElement('div'); CAM.box.className = 'cam';
+        CAM.box.innerHTML = '<video muted playsinline autoplay></video><canvas aria-hidden="true"></canvas><div class="camst" aria-live="polite">Starting camera …</div>';
+        CAM.video = CAM.box.querySelector('video'); CAM.ov = CAM.box.querySelector('canvas');
+      }
+      CAM.stream = st; CAM.err = ''; CAM.buf = []; CAM.ring = [];
+      CAM.video.srcObject = st; await CAM.video.play().catch(() => {});
+      await camControlsInit(st.getVideoTracks()[0]);
+      clearTimeout(CAM.timer); CAM.timer = setTimeout(camTick, 150);
+      return true;
+    } catch (e) {
+      CAM.err = e.name === 'NotAllowedError' ? 'The app has no access to the camera. Allow the camera for this site in Chrome (the lock next to the address) and try again.' : 'The camera could not be started: ' + e.message;
+      return false;
+    } finally { CAM.starting = null; }
+  })();
+  return CAM.starting;
+}
+/* camera controls the phone lets Chrome use (they differ between phones). Exposure compensation darkens
+   the picture so the dot's core is not blown out to white. */
+const CAP_KEYS = ['exposureMode', 'exposureCompensation', 'exposureTime', 'iso', 'whiteBalanceMode', 'colorTemperature', 'focusMode', 'zoom', 'torch'];
+function capText(caps) {
+  const parts = CAP_KEYS.filter(k => caps && caps[k] !== undefined).map(k => { const v = caps[k];
+    const n = x => typeof x === 'number' ? String(Math.round(x * 1000) / 1000) : x;
+    return Array.isArray(v) ? `${k}: ${v.join('/')}` : typeof v === 'object' ? `${k}: ${n(v.min)}…${n(v.max)}${v.step ? ' (step ' + n(v.step) + ')' : ''}` : `${k}: ${v}`; });
+  return parts.length ? parts.join(' · ') : 'none';
+}
+async function camControlsInit(track) {
+  CAM.track = track; CAM.tuneKey = ''; CAM.dark = false; CAM.lowSince = 0; CAM.highSince = 0; let caps = {};
+  try { caps = track && track.getCapabilities ? track.getCapabilities() : {}; } catch (e) {}
+  CAM.caps = caps; const txt = capText(caps);
+  if (S.camCaps !== txt) { S.camCaps = txt; dbPut('kv', 'camcaps', txt); }
+  await applyTuning();
+}
+function expRange() { const c = CAM.caps && CAM.caps.exposureCompensation; return c && typeof c.min === 'number' && c.max > c.min ? c : null; }
+function wbFixable() { const c = CAM.caps || {}; return Array.isArray(c.whiteBalanceMode) && c.whiteBalanceMode.includes('manual') && c.colorTemperature && typeof c.colorTemperature.min === 'number'; }
+/* Camera tuned for the laser dot, set once on the Meter tab – nothing to adjust while measuring:
+   - a darker picture in normal light, so the dot's core is not blown out to white;
+   - in a dark room (judged from the picture itself) normal brightness, so the photo still shows the surroundings
+     – the dot is easy to see there anyway;
+   - white balance fixed at daylight (5000 K), so the colours do not drift between the frames that are compared. */
+function tuneTarget() {
+  const caps = CAM.caps || {}, tune = S.settings.camTune !== false, adv = {};
+  const r = expRange();
+  if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) adv.exposureMode = 'continuous';
+  if (r) adv.exposureCompensation = Math.min(r.max, Math.max(r.min, tune && !CAM.dark ? Number(S.settings.camExposure) || 0 : 0));
+  if (Array.isArray(caps.whiteBalanceMode)) {
+    if (tune && S.settings.camWB === 'fixed' && wbFixable()) { adv.whiteBalanceMode = 'manual'; adv.colorTemperature = Math.min(caps.colorTemperature.max, Math.max(caps.colorTemperature.min, 5000)); }
+    else if (caps.whiteBalanceMode.includes('continuous')) adv.whiteBalanceMode = 'continuous';
+  }
+  return adv;
+}
+async function applyTuning() {
+  if (!CAM.track) return;
+  const adv = tuneTarget(), key = JSON.stringify(adv);
+  if (!Object.keys(adv).length || key === CAM.tuneKey) return;
+  try {
+    await CAM.track.applyConstraints({ advanced: [adv] });
+    CAM.tuneKey = key; CAM.ringResetAt = Date.now() + 700;   // frames from before the change are not compared with frames after it
+  } catch (e) { logLine('Camera setting not applied: ' + e.message); }
+  camStatus();
+}
+/* dark-room rule, with a delay so the camera does not flip back and forth */
+function lowLightStep(meanAt0, t) {
+  if (S.settings.camTune === false || !expRange()) return;
+  if (!CAM.dark) { if (meanAt0 < 45) { CAM.lowSince = CAM.lowSince || t; if (t - CAM.lowSince > 1500) { CAM.dark = true; CAM.lowSince = 0; applyTuning(); } } else CAM.lowSince = 0; }
+  else { if (meanAt0 > 80) { CAM.highSince = CAM.highSince || t; if (t - CAM.highSince > 1500) { CAM.dark = false; CAM.highSince = 0; applyTuning(); } } else CAM.highSince = 0; }
+}
+function camStatusText() {
+  if (!CAM.stream) return '';
+  const r = expRange(), a = tuneTarget();
+  if (S.settings.camTune === false) return 'Camera: automatic (laser-dot setup is off on the Meter tab).';
+  if (!r && !wbFixable()) return 'Camera: this phone does not let Chrome change the camera. Near bright lamps, switch the lights off if the dot is not found.';
+  const parts = [];
+  if (r) parts.push(CAM.dark ? 'dark room – normal brightness' : `picture ${fmtNum(a.exposureCompensation, 'deg')} EV`);
+  if (a.colorTemperature) parts.push(`white balance ${a.colorTemperature} K`);
+  return 'Camera set for the laser dot: ' + parts.join(' · ') + '.';
+}
+function camStatus() { const el = $('#camCtl'); if (el) { const t = camStatusText(); el.innerHTML = t ? `<p class="note">${esc(t)}</p>` : ''; } }
+function camStop() {
+  clearTimeout(CAM.timer); CAM.timer = null; CAM.buf = []; CAM.dot = null; CAM.ring = [];
+  if (CAM.stream) CAM.stream.getTracks().forEach(t => t.stop());
+  CAM.stream = null; CAM.track = null; if (CAM.video) CAM.video.srcObject = null; if (CAM.box) CAM.box.remove();
+}
+function camMount() {
+  const slot = $('#camSlot'); if (!slot) return;
+  if (CAM.err) { slot.innerHTML = `<div class="warnbox">${esc(CAM.err)}</div><button class="ghost" id="camRetry">Retry camera</button>`; $('#camRetry').onclick = () => { CAM.err = ''; renderItem(); }; return; }
+  if (CAM.box) { slot.appendChild(CAM.box); if (CAM.stream) CAM.video.play().catch(() => {}); }
+  camStatus();
+  if (!CAM.stream) camStart().then(ok => { if (S.tab !== 'item') return; if (ok) camMount(); else if (CAM.err) renderItem(); });
+}
+const RING = 6;   // frames kept for the change test (about 1 s)
+/* the sampler adapts its pace to the phone: it never uses more than about half the time */
+function camTick() {
+  if (!CAM.stream) return;
+  const t = performance.now();
+  try { camSample(); } catch (e) {}
+  const used = performance.now() - t; CAM.tickMs = used;
+  CAM.timer = setTimeout(camTick, Math.max(150, Math.min(400, used * 2)));
+}
+function camSample() {
+  const v = CAM.video; if (!CAM.stream || !v || !v.videoWidth) return;
+  const { spot, w, h, a } = spotIn(v, v.videoWidth, v.videoHeight);
+  const t = Date.now(); CAM.buf.push({ t, spot }); while (CAM.buf.length && CAM.buf[0].t < t - 2500) CAM.buf.shift();
+  // brightness of the scene as it would be at 0 EV (for the dark-room rule)
+  let sum = 0, cnt = 0; const d = a.data; for (let i = 0; i < d.length; i += 64) { sum += d[i] + d[i + 1] + d[i + 2]; cnt += 3; }
+  const ev = CAM.tuneKey ? (JSON.parse(CAM.tuneKey).exposureCompensation || 0) : 0;
+  CAM.mean = sum / cnt; lowLightStep(CAM.mean / Math.pow(2, ev), t);
+  if (CAM.ringResetAt && t < CAM.ringResetAt) { CAM.ring = []; CAM.dot = null; }
+  // ring of recent frames: a small copy for the change test and a full copy for the photo
+  const [W, H] = frameSize(v.videoWidth, v.videoHeight);
+  const slot = CAM.ring.length < RING ? { canvas: document.createElement('canvas') } : CAM.ring.shift();
+  if (slot.canvas.width !== W || slot.canvas.height !== H) { slot.canvas.width = W; slot.canvas.height = H; }
+  slot.canvas.getContext('2d').drawImage(v, 0, 0, W, H);
+  Object.assign(slot, { t, small: new Uint8ClampedArray(a.data), w: a.w, h: a.h, W, H, spot });
+  CAM.ring.push(slot);
+  if (spot) {
+    // keep a separate copy of the last frame where the colour test saw the dot (the ring is overwritten)
+    const dc = (CAM.dot && CAM.dot.canvas) || document.createElement('canvas');
+    if (dc.width !== W || dc.height !== H) { dc.width = W; dc.height = H; }
+    dc.getContext('2d').drawImage(slot.canvas, 0, 0);
+    CAM.dot = { t, spot, W, H, canvas: dc };
+  }
+  const o = CAM.ov; if (o.width !== w || o.height !== h) { o.width = w; o.height = h; }
+  const og = o.getContext('2d'); og.clearRect(0, 0, w, h);
+  if (spot) { og.lineWidth = 2; og.strokeStyle = 'rgba(0,0,0,.6)'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 13, 0, 7); og.stroke(); og.strokeStyle = '#7CFC8A'; og.beginPath(); og.arc(spot.x * w, spot.y * h, 11, 0, 7); og.stroke(); }
+  const st = CAM.box.querySelector('.camst'); const txt = spot ? '<b>Laser dot found</b> · photo taken on next reading' : 'Dot not seen yet · it is also looked for when the reading arrives';
+  if (st.innerHTML !== txt) st.innerHTML = txt;
+}
+function frameSize(vw, vh) { const max = S.settings.photoMax || 4096; const k = Math.min(1, max / Math.max(vw, vh)); return [Math.round(vw * k), Math.round(vh * k)]; }
+/* Takes the photo when the reading arrives. Order:
+   1. change test against the recent frames (the laser went off at the reading); the photo is the frame where the dot was on;
+   2. colour test in the frame at the reading;
+   3. the last frame where the colour test saw the dot (at most 2 s old);
+   4. only a position from earlier frames, on the photo at the reading (from: before). */
+async function camCapture() {
+  const v = CAM.video; if (!CAM.stream || !v || !v.videoWidth) return null;
+  const [W, H] = frameSize(v.videoWidth, v.videoHeight);
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(v, 0, 0, W, H);
+  const t0 = Date.now(), now = analysisFrame(c, W, H), color = S.settings.laserColor;
+  let pick = null;
+  for (const f of (CAM.ring || []).slice().reverse()) {
+    if (t0 - f.t > 1500 || f.w !== now.w || f.h !== now.h) continue;
+    const s = findDotByChange(f.small, now.data, now.w, now.h, color);
+    if (s && (!pick || s.score > pick.spot.score)) pick = { spot: s, src: f.canvas, w: f.W, h: f.H, age: t0 - f.t };
+    if (pick && pick.spot.score >= 120) break;   // clear enough – no need to test older frames
+  }
+  let spot, src = c, age = 0, w = W, h = H;
+  if (pick) { spot = { x: pick.spot.x, y: pick.spot.y, score: pick.spot.score, from: 'image', found_by: 'change' }; src = pick.src; w = pick.w; h = pick.h; age = pick.age; }
+  else {
+    const s = findLaserSpot(now.data, now.w, now.h, color);
+    if (s) spot = Object.assign(s, { from: 'image', found_by: 'colour' });
+    else if (CAM.dot && t0 - CAM.dot.t <= 2000) { src = CAM.dot.canvas; w = CAM.dot.W; h = CAM.dot.H; age = t0 - CAM.dot.t; spot = Object.assign({}, CAM.dot.spot, { from: 'image', found_by: 'colour' }); }
+    else {
+      const prev = CAM.buf.filter(b => b.spot && b.t > t0 - 2000).sort((a, b) => b.spot.score - a.spot.score)[0];
+      if (prev) spot = Object.assign({}, prev.spot, { from: 'before', found_by: 'colour' });
+    }
+  }
+  const blob = await new Promise(r => src.toBlob(r, 'image/jpeg', 0.85));
+  CAM.dot = null; CAM.ring = [];
+  if (!blob) return null;
+  return { blob, W: w, H: h, spot, age };
+}
+async function addShot(item, spec, rd, shot) {
+  const en = entry(item.id, true); const id = uid();
+  await dbPut('photos', id, { blob: shot.blob, type: 'image/jpeg' });
+  const ph = { id, taken: nowIso(), caption: `${spec.label}: ${fmtNum(rd.m, 'm')} m`, width: shot.W, height: shot.H, bytes: shot.blob.size, source: 'reading', meas_key: spec.key };
+  if (shot.spot) ph.spot = shot.spot;
+  if (shot.age) ph.frame_age_ms = Math.round(shot.age);
+  en.photos.push(ph);
+  const m = en.measurements.find(x => x.key === spec.key); if (m) m.photo_id = id;
+  en.updated = nowIso(); await saveRes();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) camStop(); else if (camWanted()) renderItem(); });
+
+/* ---------- photos ---------- */
+async function processPhoto(file) {
+  const max = S.settings.photoMax;
+  if (!max) return { blob: file, w: 0, h: 0 };
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const W = Math.round(bmp.width * k), H = Math.round(bmp.height * k);
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    c.getContext('2d').drawImage(bmp, 0, 0, W, H); if (bmp.close) bmp.close();
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    return blob ? { blob, w: W, h: H } : { blob: file, w: 0, h: 0 };
+  } catch (e) { return { blob: file, w: 0, h: 0 }; }
+}
+async function addPhotos(item, files) {
+  if (!files || !files.length) return;
+  toast('Saving photo …');
+  const en = entry(item.id, true);
+  for (const f of files) {
+    const { blob, w, h } = await processPhoto(f);
+    const id = uid();
+    await dbPut('photos', id, { blob, type: blob.type || f.type || 'image/jpeg' });
+    en.photos.push({ id, taken: nowIso(), caption: '', width: w, height: h, bytes: blob.size, original_name: f.name || '' });
+  }
+  if (!en.state) en.state = 'partial';
+  en.updated = nowIso(); await saveRes();
+  toast(files.length > 1 ? files.length + ' photos saved' : 'Photo saved');
+  renderItem();
+}
+async function thumbUrl(id) {
+  if (S.thumbs.has(id)) return S.thumbs.get(id);
+  const rec = await dbGet('photos', id); if (!rec) return '';
+  const u = URL.createObjectURL(rec.blob); S.thumbs.set(id, u); return u;
+}
+async function loadThumbs() { for (const img of view.querySelectorAll('img[data-src]')) img.src = await thumbUrl(img.dataset.src); }
+async function photoSheet(item, id) {
+  const en = entry(item.id); const ph = en.photos.find(p => p.id === id); if (!ph) return;
+  const sp = ph.spot;
+  openSheet(`<div class="phwrap"><img alt="" id="bigImg">${sp ? `<span class="ring" style="left:${sp.x * 100}%;top:${sp.y * 100}%"></span>` : ''}</div>
+  ${ph.source === 'reading' ? `<p class="note">${sp ? (sp.from === 'image' ? (ph.frame_age_ms ? `The photo is from ${(ph.frame_age_ms / 1000).toFixed(1)} s before the reading, while the laser was still on. The dot is marked with a ring.` : 'The laser dot was found in the image and is marked with a ring.') + (sp.found_by === 'change' ? ' It was found because it went out when the meter measured.' : '') : 'The laser dot was found just before the reading and is marked with a ring.') : 'Taken at the reading. The laser dot was not found in the image.'}</p>` : ''}
+  <label class="f" for="cap">Caption</label><input id="cap" value="${esc(ph.caption)}" placeholder="What does the photo show?">
+  <p class="note">${new Date(ph.taken).toLocaleString('en-GB')} · ${ph.width ? ph.width + '×' + ph.height + ' · ' : ''}${Math.round(ph.bytes / 1024)} kB</p>
+  <div class="row"><button class="pri" id="ok">Close</button><button class="ghost" id="delPh">Delete photo</button></div>`);
+  $('#bigImg').src = await thumbUrl(id);
+  $('#ok').onclick = async () => { ph.caption = $('#cap').value; await saveRes(); closeSheet(); renderItem(); };
+  $('#delPh').onclick = () => confirmSheet('Delete this photo?', async () => {
+    en.photos = en.photos.filter(p => p.id !== id); await dbDel('photos', id);
+    const u = S.thumbs.get(id); if (u) { URL.revokeObjectURL(u); S.thumbs.delete(id); }
+    await saveRes(); renderItem();
+  });
+}
+
+/* ---------- sheets (dialogs) ---------- */
+function openSheet(html) { $('#sheetIn').innerHTML = html; $('#sheet').classList.add('open'); const f = $('#sheetIn').querySelector('input,select,textarea'); if (f) setTimeout(() => f.focus(), 50); }
+function closeSheet() { $('#sheet').classList.remove('open'); $('#sheetIn').innerHTML = ''; }
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+function confirmSheet(q, fn) {
+  openSheet(`<h3>${esc(q)}</h3><div class="row" style="margin-top:14px"><button class="red" id="yes">Yes</button><button class="ghost" id="no">Cancel</button></div>`);
+  $('#yes').onclick = async () => { closeSheet(); await fn(); };
+  $('#no').onclick = closeSheet;
+}
+let toastT = null;
+function toast(s) { const t = $('#toast'); t.textContent = s; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function addMeasSheet(item) {
+  openSheet(`<h3>Add measurement</h3>
+  <label class="f" for="nl">What is measured</label><input id="nl" placeholder="e.g. Height above deck">
+  <div class="kv"><div><label class="f" for="nf">From</label><input id="nf" placeholder="e.g. shelter deck"></div><div><label class="f" for="nt">To</label><input id="nt" placeholder="e.g. top side"></div></div>
+  <label class="f" for="nu">Unit</label><select id="nu">${UNITS.map(u => `<option value="${u}">${u === 'deg' ? 'degrees' : u}</option>`).join('')}</select>
+  <div class="row" style="margin-top:14px"><button class="pri" id="ok">Add</button><button class="ghost" id="no">Cancel</button></div>`);
+  $('#no').onclick = closeSheet;
+  $('#ok').onclick = async () => {
+    const label = $('#nl').value.trim(); if (!label) { toast('Enter what is measured'); return; }
+    const en = entry(item.id, true);
+    let n = 1; const used = new Set([...(item.measurements || []).map(s => s.key), ...en.measurements.map(m => m.key)]); while (used.has('x' + n)) n++;
+    const spec = { key: 'x' + n, label, unit: $('#nu').value, from: $('#nf').value.trim() || undefined, to: $('#nt').value.trim() || undefined };
+    en.measurements.push({ key: spec.key, label, unit: spec.unit, value: '', method: 'laser-manual', status: pkg().default_status || 'confirmed', taken: nowIso(), ...(spec.from ? { from: spec.from } : {}), ...(spec.to ? { to: spec.to } : {}) });
+    // an empty measurement is not saved; it is kept as a row until a value arrives
+    closeSheet(); S.armed = isLen(spec.unit) ? spec.key : S.armed; renderItem();
+    const inp = view.querySelector(`[data-val="${spec.key}"]`); if (inp) inp.focus();
+  };
+}
+function newItemSheet() {
+  const p = pkg(); const lf = p.locator_fields || [];
+  openSheet(`<h3>New item</h3><label class="f" for="nt">Title</label><input id="nt" placeholder="What do you want to document?">
+  <label class="f" for="nw">Why (optional)</label><input id="nw">
+  ${lf.map(f => `<label class="f" for="nl-${f.key}">${esc(f.label)}</label>` + (f.options ? `<select id="nl-${f.key}" data-nl="${f.key}"><option></option>${f.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>` : `<input id="nl-${f.key}" data-nl="${f.key}">`)).join('')}
+  <div class="row" style="margin-top:14px"><button class="pri" id="ok">Create</button><button class="ghost" id="no">Cancel</button></div>`);
+  $('#no').onclick = closeSheet;
+  $('#ok').onclick = async () => {
+    const title = $('#nt').value.trim(); if (!title) { toast('Give the item a title'); return; }
+    const ids = new Set(allItems().map(i => i.id)); let n = 1; while (ids.has('NEW-' + String(n).padStart(3, '0'))) n++;
+    const locator = {}; $('#sheetIn').querySelectorAll('[data-nl]').forEach(el => { if (el.value) locator[el.dataset.nl] = el.value; });
+    const item = { id: 'NEW-' + String(n).padStart(3, '0'), title, why: $('#nw').value.trim(), state: 'open', locator, measurements: [], new_item: true };
+    S.res.new_items.push(item); await saveRes(); closeSheet(); openItem(item.id);
+  };
+}
+
+/* ---------- packages ---------- */
+function validPackage(p) {
+  return p && p.format === 'survey-package/1' && typeof p.package_id === 'string' && p.object && p.reference && p.reference.origin && Array.isArray(p.items);
+}
+function renderPkgs() {
+  const ids = Object.keys(S.pkgs);
+  view.innerHTML = `<h2>Survey packages</h2>
+  <p class="lead">A package describes one object: origin, axes and the items to be measured. The app knows nothing else about the object, so the same app is used for every ship.</p>
+  <ul class="list-plain" style="margin-top:12px">${ids.map(id => { const p = S.pkgs[id]; const n = p.items.length; return `<li><div class="grow"><b>${esc(p.object.name)}</b><div class="note">${esc(id)} · ${n} items${S.builtin[id] ? ' · built-in' : ' · imported'}</div></div>
+    ${S.active === id ? '<span class="badge b-done">Active</span>' : `<button class="pri" data-act="${esc(id)}">Use</button>`}
+    ${S.builtin[id] ? '' : `<button class="ghost" data-rm="${esc(id)}">Remove</button>`}</li>`; }).join('')}</ul>
+  <div class="row" style="margin-top:14px"><label class="filebtn pri">Import package (.json)<input type="file" accept=".json,application/json" id="imp"></label></div>
+  <p class="note" style="margin-top:14px">App ${APP_VERSION} · data is stored only on this phone${DB.db ? '' : ' (temporarily – storage is not available here)'}. Export after every session.</p>`;
+  view.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => { await activate(b.dataset.act); setTab('list'); });
+  view.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => confirmSheet('Remove the package? The results are kept and come back if the package is imported again.', async () => {
+    delete S.pkgs[b.dataset.rm]; await dbDel('packages', b.dataset.rm);
+    if (S.active === b.dataset.rm) { S.active = null; S.res = null; }
+    renderPkgs();
+  }));
+  $('#imp').onchange = async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    try {
+      const p = JSON.parse(await f.text());
+      if (!validPackage(p)) { toast('The file is not a survey package (survey-package/1)'); return; }
+      S.pkgs[p.package_id] = p; await dbPut('packages', p.package_id, p);
+      await activate(p.package_id); toast('Package imported'); setTab('list');
+    } catch (e) { toast('Could not read the file: ' + e.message); }
+  };
+}
+
+/* ---------- export ---------- */
+function safeName(s) { return String(s).replace(/[^A-Za-z0-9_.-]+/g, '_'); }
+function stamp() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`; }
+function buildResult() {
+  const p = pkg(); const entries = []; const photoFiles = [];
+  for (const item of allItems()) {
+    const e = S.res.entries[item.id] || (item.new_item ? { state: null, note: '', locator: {}, measurements: [], photos: [] } : null);
+    if (!e) continue;
+    const fileOf = {};
+    const photos = e.photos.map((ph, i) => { const file = `photos/${safeName(item.id)}_${String(i + 1).padStart(2, '0')}.jpg`; photoFiles.push({ id: ph.id, file }); fileOf[ph.id] = file;
+      const o = { file, taken: ph.taken }; if (ph.caption) o.caption = ph.caption; if (ph.width) { o.width = ph.width; o.height = ph.height; } if (ph.bytes) o.bytes = ph.bytes; if (ph.original_name) o.original_name = ph.original_name;
+      if (ph.source) o.source = ph.source; if (ph.meas_key) o.measurement_key = ph.meas_key; if (ph.frame_age_ms) o.frame_age_ms = ph.frame_age_ms; if (ph.spot) { o.laser_spot = { x: ph.spot.x, y: ph.spot.y, score: ph.spot.score, from: ph.spot.from }; if (ph.spot.found_by) o.laser_spot.found_by = ph.spot.found_by; } return o; });
+    const ms = e.measurements.filter(hasVal).map(m => { const o = { key: m.key, label: m.label, value: m.value, unit: m.unit, method: m.method, status: m.status, taken: m.taken };
+      for (const k of ['from', 'to', 'meter_reference', 'raw', 'note']) if (m[k]) o[k] = m[k]; if (typeof m.height_m === 'number') o.height_m = m.height_m; if (m.photo_id && fileOf[m.photo_id]) o.photo = fileOf[m.photo_id]; return o; });
+    const loc = Object.fromEntries(Object.entries(e.locator || {}).filter(([, v]) => v));
+    if (!ms.length && !photos.length && !e.note && !e.state && !Object.keys(loc).length && !item.new_item) continue;
+    const o = { item_id: item.id, state: e.state || item.state || 'open', measurements: ms, photos };
+    if (item.new_item) { o.new_item = true; o.title = item.title; }
+    if (e.note) o.note = e.note;
+    const fullLoc = Object.assign({}, item.locator || {}, loc); if (Object.keys(fullLoc).length) o.locator = fullLoc;
+    o.updated = e.updated || nowIso();
+    entries.push(o);
+  }
+  const r = { format: 'survey-result/1', package_id: p.package_id, object_id: p.object.id, exported: nowIso(), app_version: APP_VERSION, meter: { model: 'Bosch GLM 50-27 CG', reference: S.settings.meterRef }, entries };
+  if (p.version) r.package_version = p.version;
+  if (S.settings.surveyor) r.surveyor = S.settings.surveyor;
+  return { result: r, photoFiles };
+}
+function csvOf(r) {
+  const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+  const lines = ['item,measurement,from,to,value,unit,height_m,method,status,taken,photo'];
+  for (const e of r.entries) for (const m of e.measurements) lines.push([e.item_id, m.label, m.from || '', m.to || '', m.value, m.unit, typeof m.height_m === 'number' ? m.height_m : '', m.method, m.status, m.taken, m.photo || ''].map(q).join(','));
+  return '﻿' + lines.join('\r\n') + '\r\n';
+}
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+async function makeZip(files) {
+  const enc = new TextEncoder(); const parts = [], central = []; let off = 0;
+  const d = new Date(); const dt = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1); const dd = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    let data = f.data;
+    if (typeof data === 'string') data = enc.encode(data); else if (data instanceof Blob) data = new Uint8Array(await data.arrayBuffer());
+    const name = enc.encode(f.name), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, dt, true); lh.setUint16(12, dd, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh, name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dt, true); ch.setUint16(14, dd, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    central.push(ch, name);
+    off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((a, p) => a + p.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, end], { type: 'application/zip' });
+}
+async function exportFiles(withPhotos) {
+  const p = pkg(); const { result, photoFiles } = buildResult();
+  const json = JSON.stringify(result, null, 1);
+  if (!withPhotos) return { blob: new Blob([json], { type: 'application/json' }), name: `${safeName(p.package_id)}_result_${stamp()}.json`, result };
+  const files = [{ name: 'result.json', data: json }, { name: 'measurements.csv', data: csvOf(result) },
+    { name: 'README.txt', data: `Survey result for ${p.object.name} (${p.package_id})\nExported ${new Date().toLocaleString('en-GB')} by app ${APP_VERSION}.\n\nresult.json        all items, measurements and photo details (format survey-result/1)\nmeasurements.csv   the measurements as a table (comma-separated, decimal point)\nphotos/            photos named by item ID. Photos taken at a reading carry the measurement key and the laser dot position (0-1 from the top-left corner) in result.json\n` }];
+  for (const pf of photoFiles) { const rec = await dbGet('photos', pf.id); if (rec) files.push({ name: pf.file, data: rec.blob }); }
+  return { blob: await makeZip(files), name: `${safeName(p.package_id)}_result_${stamp()}.zip`, result };
+}
+async function deliver(blob, name, how) {
+  if (how === 'share') {
+    try {
+      const file = new File([blob], name, { type: blob.type });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return true; }
+      toast('Sharing is not supported here – saving instead');
+    } catch (e) { if (e.name === 'AbortError') return false; }
+  }
+  if (S.downloads) {
+    try { await S.downloads.save({ filename: name, data: blob }); return true; } catch (e) { if (e.code === 'declined') return false; }
+  }
+  try {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return true;
+  } catch (e) { toast('Could not save the file'); return false; }
+}
+function renderExport() {
+  const p = pkg(); const c = counts(); const { result } = buildResult();
+  const photoBytes = Object.values(S.res.entries).reduce((a, e) => a + e.photos.reduce((b, ph) => b + (ph.bytes || 0), 0), 0);
+  view.innerHTML = `<h2>Export</h2>
+  <p class="lead">${esc(p.object.name)} · ${result.entries.length} items with answers · ${c.meas} measurements · ${c.photos} photos (${(photoBytes / 1048576).toFixed(1)} MB)</p>
+  <label class="f" for="sv">Surveyed by</label><input id="sv" value="${esc(S.settings.surveyor)}" placeholder="Name or initials">
+  <h3 style="margin-top:20px">Data only</h3>
+  <p class="note">Small JSON file without photos. Good when data is expensive; photos can be sent later.</p>
+  <div class="row"><button class="pri" data-x="json-share">Share …</button><button class="ghost" data-x="json-save">Save file</button><button class="ghost" id="copy">Copy</button></div>
+  <h3 style="margin-top:20px">Full package</h3>
+  <p class="note">ZIP with result.json, measurements.csv and all photos.</p>
+  <div class="row"><button class="pri" data-x="zip-share">Share …</button><button class="ghost" data-x="zip-save">Save file</button></div>
+  <h3 style="margin-top:20px">Photo size</h3>
+  <select id="pm"><option value="1600"${S.settings.photoMax === 1600 ? ' selected' : ''}>1600 px (smallest)</option><option value="2048"${S.settings.photoMax === 2048 ? ' selected' : ''}>2048 px (default)</option><option value="3072"${S.settings.photoMax === 3072 ? ' selected' : ''}>3072 px</option><option value="0"${S.settings.photoMax === 0 ? ' selected' : ''}>Original (largest files)</option></select>
+  <p class="note">Applies to new photos. Original keeps the camera data (e.g. time and camera angle), which can be used for 3D later.</p>
+  <h3 style="margin-top:20px">Restore and reset</h3>
+  <div class="row"><label class="filebtn">Restore from JSON<input type="file" accept=".json,application/json" id="rest"></label><button class="ghost" id="reset">Reset results</button></div>
+  <p class="note">Restore reads measurements, notes and status from an exported JSON file (not photos).</p>`;
+  $('#sv').onchange = e => { S.settings.surveyor = e.target.value.trim(); saveSettings(); };
+  $('#pm').onchange = e => { S.settings.photoMax = Number(e.target.value); saveSettings(); };
+  view.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => {
+    const [kind, how] = b.dataset.x.split('-');
+    b.disabled = true; try { const f = await exportFiles(kind === 'zip'); const ok = await deliver(f.blob, f.name, how); if (ok) toast('Exported: ' + f.name); } finally { b.disabled = false; }
+  });
+  $('#copy').onclick = async () => { const { result: r } = buildResult(); try { await navigator.clipboard.writeText(JSON.stringify(r, null, 1)); toast('Copied'); } catch (e) { toast('Copy was refused'); } };
+  $('#reset').onclick = () => confirmSheet('Delete all measurements, notes and photos for this package on the phone?', async () => {
+    for (const e of Object.values(S.res.entries)) for (const ph of e.photos) await dbDel('photos', ph.id);
+    S.res = newResult(p); await saveRes(); renderExport(); toast('Results reset');
+  });
+  $('#rest').onchange = async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    try {
+      const r = JSON.parse(await f.text());
+      if (r.format !== 'survey-result/1' || r.package_id !== p.package_id) { toast('The file does not belong to the active package'); return; }
+      let n = 0;
+      for (const e of r.entries) {
+        if (e.new_item && !itemById(e.item_id)) S.res.new_items.push({ id: e.item_id, title: e.title || e.item_id, state: 'open', locator: e.locator || {}, measurements: [], new_item: true });
+        const en = entry(e.item_id, true);
+        en.state = e.state; en.note = e.note || en.note; en.locator = Object.assign(en.locator, e.locator || {});
+        for (const m of e.measurements) { en.measurements = en.measurements.filter(x => x.key !== m.key); en.measurements.push(m); }
+        n++;
+      }
+      await saveRes(); toast(n + ' items restored'); renderExport();
+    } catch (e) { toast('Could not read the file: ' + e.message); }
+  };
+}
+
+/* ---------- start ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+$('#chip').onclick = () => { if (S.meter.sim && S.meter.state !== 'on' && S.tab === 'item') simulate(); else setTab('meter'); };
+$('#chip').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#chip').click(); } };
+setInterval(renderChip, 15000);
+
+(async () => {
+  for (const el of document.querySelectorAll('script[type="application/json"][data-package]')) {
+    try { const p = JSON.parse(el.textContent); S.builtin[p.package_id] = p; S.pkgs[p.package_id] = p; } catch (e) {}
+  }
+  await idbOpen();
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+  for (const id of await dbKeys('packages')) { const p = await dbGet('packages', id); if (validPackage(p)) S.pkgs[id] = p; }
+  const st = await dbGet('kv', 'settings'); if (st) { const older = st.camTune === undefined; Object.assign(S.settings, st); if (older) S.settings.camExposure = -1; }   // 0.3.5: new default for the darker picture
+  S.meter.sim = !!(await dbGet('kv', 'sim'));
+  S.camCaps = (await dbGet('kv', 'camcaps')) || '';
+  const act = await dbGet('kv', 'active');
+  if (act && S.pkgs[act]) await activate(act);
+  else if (Object.keys(S.pkgs).length) await activate(Object.keys(S.pkgs)[0]);
+  else render();
+  try { if (window.claude && window.claude.use) S.downloads = await window.claude.use('downloads'); } catch (e) {}
+})();
+
+window.__survey = { parseBosch, makeZip, crc32, buildResult, simulate, findLaserSpot, findDotByChange, alignShift, capText, applyTuning, lowLightStep, tuneTarget, CAM, S };
+}
+</script>
+</body>
+</html>

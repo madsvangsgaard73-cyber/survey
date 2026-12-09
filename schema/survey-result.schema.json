@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "survey-result/1",
+  "title": "Survey result",
+  "description": "What came out of a survey. Photos are separate files (photos/...) in the ZIP package.",
+  "type": "object",
+  "required": [
+    "format",
+    "package_id",
+    "object_id",
+    "exported",
+    "app_version",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "survey-result/1"
+    },
+    "package_id": {
+      "type": "string"
+    },
+    "package_version": {
+      "type": "string"
+    },
+    "object_id": {
+      "type": "string"
+    },
+    "exported": {
+      "type": "string"
+    },
+    "app_version": {
+      "type": "string"
+    },
+    "surveyor": {
+      "type": "string"
+    },
+    "meter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string",
+          "description": "Meter reference surface: rear, front, tripod, unknown"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "item_id",
+        "state",
+        "measurements",
+        "photos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "new_item": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "partial",
+            "done"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "updated": {
+          "type": "string"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/photo"
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "key",
+        "label",
+        "value",
+        "unit",
+        "method",
+        "status",
+        "taken"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "m",
+            "mm",
+            "deg",
+            "pcs",
+            "text"
+          ]
+        },
+        "method": {
+          "enum": [
+            "laser-ble",
+            "laser-manual",
+            "tape",
+            "folding-rule",
+            "estimate",
+            "other"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "taken": {
+          "type": "string"
+        },
+        "meter_reference": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "string",
+          "description": "Raw Bluetooth frame in hex, for checking"
+        },
+        "note": {
+          "type": "string"
+        },
+        "height_m": {
+          "type": "number",
+          "description": "Measuring height above floor/deck in metres where the measurement was taken"
+        },
+        "photo": {
+          "type": "string",
+          "description": "Photo taken at the moment of the reading (path in the ZIP, e.g. photos/H-001_01.jpg)"
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "required": [
+        "file",
+        "taken"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "taken": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "bytes": {
+          "type": "integer"
+        },
+        "original_name": {
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "manual",
+            "reading"
+          ],
+          "description": "reading = taken automatically by the app when the reading arrived"
+        },
+        "measurement_key": {
+          "type": "string",
+          "description": "Key of the measurement the photo belongs to"
+        },
+        "laser_spot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y"
+          ],
+          "description": "Position of the laser dot in the image, 0-1 from the top-left corner",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "score": {
+              "type": "number",
+              "description": "How distinct the dot was (0-255)"
+            },
+            "from": {
+              "enum": [
+                "image",
+                "before"
+              ],
+              "description": "image = the dot is visible in the saved photo (which may be a frame from just before the reading, see frame_age_ms); before = only the position was found in earlier frames, the photo itself shows no dot"
+            },
+            "found_by": {
+              "enum": [
+                "colour",
+                "change"
+              ],
+              "description": "colour = a small spot brighter and greener (or redder) than its surroundings; change = the spot that went dark and lost its colour when the meter switched the laser off at the reading (frames aligned for hand movement)"
+            }
+          }
+        },
+        "frame_age_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Set when the laser was already off at the reading: the photo is the last camera frame with the dot visible, taken this many milliseconds before the reading"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Build output and test output
+dist/
+tests/out/
+__pycache__/
+
+# Private files – kept in the private folder outside the repo, copied in by tools/private_sync.py.
+# Only the house package is public; every other package stays out of the repo.
+packages/*.package.json
+!packages/house_ship0.package.json
+tests/assets/real_*
+README_survey.md
+house_drawing_review_*.md
+
+# Local Claude Code files
+CLAUDE.local.md
+.claude/settings.local.json

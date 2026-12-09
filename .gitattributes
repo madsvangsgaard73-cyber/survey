@@ -1,0 +1,2 @@
+# No line-ending conversion: the deployed index.html must stay byte-identical (LF) on every OS.
+* -text

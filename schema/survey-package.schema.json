@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "survey-package/1",
+  "title": "Survey package",
+  "description": "What the app is to survey on one object (ship, house, equipment). The app knows nothing about the object beyond this file.",
+  "type": "object",
+  "required": [
+    "format",
+    "package_id",
+    "object",
+    "reference",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "survey-package/1"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "version": {
+      "type": "string"
+    },
+    "created": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "object": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "ship",
+            "building",
+            "equipment",
+            "other"
+          ]
+        },
+        "model_file": {
+          "type": "string",
+          "description": "The model file the result is merged into, e.g. vina_model.json"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "origin",
+        "axes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "axes": {
+          "type": "object",
+          "required": [
+            "x",
+            "y",
+            "z"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "z": {
+              "type": "string"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "locator_fields": {
+      "description": "Fields that locate an item, e.g. frame/side/deck on a ship or level/room on a house",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "group_by": {
+      "type": "string",
+      "description": "Locator key the checklist is grouped by"
+    },
+    "statuses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Source status for values. Default: confirmed, extracted, assumed"
+    },
+    "default_status": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "tolerance_mm": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How large a deviation from the model counts as normal (e.g. 20 mm in an old house). Larger deviations are shown in red."
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "conflict": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_ref": {
+          "type": "string",
+          "description": "ID in the model that the answer belongs to"
+        },
+        "prior_answer": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "partial",
+            "done"
+          ]
+        },
+        "locator": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "photos_wanted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "label",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "unit": {
+                "enum": [
+                  "m",
+                  "mm",
+                  "deg",
+                  "pcs",
+                  "text"
+                ]
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "model_value": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ],
+                "description": "The model's current value, for comparison in the field"
+              },
+              "model_status": {
+                "type": "string"
+              },
+              "model_source": {
+                "type": "string",
+                "description": "Source of the model value, e.g. drawing and year"
+              },
+              "height_m": {
+                "type": "number",
+                "description": "Planned measuring height above floor/deck in metres"
+              },
+              "method": {
+                "enum": [
+                  "laser-ble",
+                  "laser-manual",
+                  "tape",
+                  "folding-rule",
+                  "estimate",
+                  "other"
+                ],
+                "description": "Planned method. A length field waits for the laser only when this is missing or laser-ble; other methods are typed in, and the value gets this method."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
